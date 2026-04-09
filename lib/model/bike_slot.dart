@@ -1,0 +1,15 @@
+import 'bike.dart';
+ 
+class BikeSlot {
+  final String id;
+  final String slotNumber;
+  final bool isAvailable;
+  final Bike? bike;
+ 
+  const BikeSlot({
+    required this.id,
+    required this.slotNumber,
+    required this.isAvailable,
+    this.bike,
+  });
+}
