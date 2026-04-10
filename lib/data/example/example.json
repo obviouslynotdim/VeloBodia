@@ -1,0 +1,247 @@
+{
+  "stations": {
+    "station_001": {
+      "name": "Central Park Station",
+      "latitude": 11.5564,
+      "longitude": 104.9282,
+      "availableSlots": 3,
+      "totalSlots": 6,
+      "bikeSlots": {
+        "slot_001": {
+          "slotNumber": "A1",
+          "isAvailable": false,
+          "bikeId": "bike_001",
+          "bikeName": "Velo Red",
+          "bikeImage": "https://www.cincinnatiexperience.com/wp-content/uploads/2020/05/Cincy-Redbikes.jpg"
+        },
+        "slot_002": {
+          "slotNumber": "A2",
+          "isAvailable": false,
+          "bikeId": "bike_002",
+          "bikeName": "Velo Blue",
+          "bikeImage": "https://thumbnails.thecrimson.com/photos/2022/11/30/233645_1360004.JPG.2000x1333_q95_crop-smart_upscale.jpg"
+        },
+        "slot_003": {
+          "slotNumber": "A3",
+          "isAvailable": false,
+          "bikeId": "bike_003",
+          "bikeName": "Velo Yellow",
+          "bikeImage": "https://vanderbilthustler.com/wp-content/uploads/2018/03/IMG-7187.jpg"
+        },
+        "slot_004": {
+          "slotNumber": "A4",
+          "isAvailable": false,
+          "bikeId": "bike_002",
+          "bikeName": "Velo Blue",
+          "bikeImage": "https://thumbnails.thecrimson.com/photos/2022/11/30/233645_1360004.JPG.2000x1333_q95_crop-smart_upscale.jpg"
+        },
+        "slot_005": {
+          "slotNumber": "A5",
+          "isAvailable": false,
+          "bikeId": "bike_002",
+          "bikeName": "Velo Green",
+          "bikeImage": "https://spectator.com/wp-content/uploads/2023/03/Toby-Getty.jpg"
+        },
+        "slot_006": {
+          "slotNumber": "A6",
+          "isAvailable": false,
+          "bikeId": "bike_003",
+          "bikeName": "Velo Yellow",
+          "bikeImage": "https://vanderbilthustler.com/wp-content/uploads/2018/03/IMG-7187.jpg"
+        }
+      }
+    },
+    "station_002": {
+      "name": "Riverside Station",
+      "latitude": 11.5612,
+      "longitude": 104.9301,
+      "availableSlots": 2,
+      "totalSlots": 5,
+      "bikeSlots": {
+        "slot_007": {
+          "slotNumber": "B1",
+          "isAvailable": false,
+          "bikeId": "bike_004",
+          "bikeName": "Velo Green",
+          "bikeImage": "https://spectator.com/wp-content/uploads/2023/03/Toby-Getty.jpg"
+        },
+        "slot_008": {
+          "slotNumber": "B2",
+          "isAvailable": false,
+          "bikeId": "bike_005",
+          "bikeName": "Velo Yellow",
+          "bikeImage": "https://vanderbilthustler.com/wp-content/uploads/2018/03/IMG-7187.jpg"
+        },
+        "slot_009": {
+          "slotNumber": "B3",
+          "isAvailable": false,
+          "bikeId": "bike_006",
+          "bikeName": "Velo Orange",
+          "bikeImage": "https://i0.wp.com/restoringvintagebicycles.com/wp-content/uploads/2016/07/2016-07-19-010.jpg"
+        },
+        "slot_010": {
+          "slotNumber": "B4",
+          "isAvailable": true,
+          "bikeId": null,
+          "bikeName": null,
+          "bikeImage": null
+        },
+        "slot_011": {
+          "slotNumber": "B5",
+          "isAvailable": true,
+          "bikeId": null,
+          "bikeName": null,
+          "bikeImage": null
+        }
+      }
+    },
+    "station_003": {
+      "name": "Olympic Market Station",
+      "latitude": 11.5489,
+      "longitude": 104.9175,
+      "availableSlots": 0,
+      "totalSlots": 4,
+      "bikeSlots": {
+        "slot_012": {
+          "slotNumber": "C1",
+          "isAvailable": false,
+          "bikeId": "bike_007",
+          "bikeName": "Velo Orange",
+          "bikeImage": "https://i0.wp.com/restoringvintagebicycles.com/wp-content/uploads/2016/07/2016-07-19-010.jpg"
+        },
+        "slot_013": {
+          "slotNumber": "C2",
+          "isAvailable": false,
+          "bikeId": "bike_008",
+          "bikeName": "Velo Red",
+          "bikeImage": "https://www.cincinnatiexperience.com/wp-content/uploads/2020/05/Cincy-Redbikes.jpg"
+        },
+        "slot_014": {
+          "slotNumber": "C3",
+          "isAvailable": false,
+          "bikeId": "bike_009",
+          "bikeName": "Velo Green",
+          "bikeImage": "https://spectator.com/wp-content/uploads/2023/03/Toby-Getty.jpg"
+        },
+        "slot_015": {
+          "slotNumber": "C4",
+          "isAvailable": false,
+          "bikeId": "bike_010",
+          "bikeName": "Velo Orange",
+          "bikeImage": "https://i0.wp.com/restoringvintagebicycles.com/wp-content/uploads/2016/07/2016-07-19-010.jpg"
+        }
+      }
+    },
+    "station_004": {
+      "name": "Royal Palace Station",
+      "latitude": 11.5637,
+      "longitude": 104.9305,
+      "availableSlots": 4,
+      "totalSlots": 5,
+      "bikeSlots": {
+        "slot_016": {
+          "slotNumber": "D1",
+          "isAvailable": false,
+          "bikeId": "bike_011",
+          "bikeName": "Velo Green",
+          "bikeImage": "https://spectator.com/wp-content/uploads/2023/03/Toby-Getty.jpg"
+        },
+        "slot_017": {
+          "slotNumber": "D2",
+          "isAvailable": true,
+          "bikeId": null,
+          "bikeName": null,
+          "bikeImage": null
+        },
+        "slot_018": {
+          "slotNumber": "D3",
+          "isAvailable": true,
+          "bikeId": null,
+          "bikeName": null,
+          "bikeImage": null
+        },
+        "slot_019": {
+          "slotNumber": "D4",
+          "isAvailable": true,
+          "bikeId": null,
+          "bikeName": null,
+          "bikeImage": null
+        },
+        "slot_020": {
+          "slotNumber": "D5",
+          "isAvailable": true,
+          "bikeId": null,
+          "bikeName": null,
+          "bikeImage": null
+        }
+      }
+    },
+    "station_005": {
+      "name": "Toul Tom Poung Station",
+      "latitude": 11.5401,
+      "longitude": 104.9219,
+      "availableSlots": 2,
+      "totalSlots": 4,
+      "bikeSlots": {
+        "slot_021": {
+          "slotNumber": "E1",
+          "isAvailable": false,
+          "bikeId": "bike_012",
+          "bikeName": "Velo Red",
+          "bikeImage": "https://www.cincinnatiexperience.com/wp-content/uploads/2020/05/Cincy-Redbikes.jpg"
+        },
+        "slot_022": {
+          "slotNumber": "E2",
+          "isAvailable": false,
+          "bikeId": "bike_013",
+          "bikeName": "Velo Red",
+          "bikeImage": "https://www.cincinnatiexperience.com/wp-content/uploads/2020/05/Cincy-Redbikes.jpg"
+        },
+        "slot_023": {
+          "slotNumber": "E3",
+          "isAvailable": true,
+          "bikeId": null,
+          "bikeName": null,
+          "bikeImage": null
+        },
+        "slot_024": {
+          "slotNumber": "E4",
+          "isAvailable": true,
+          "bikeId": null,
+          "bikeName": null,
+          "bikeImage": null
+        }
+      }
+    }
+  },
+  "userPlans": {
+    "plan_001": {
+      "type": "singleWay",
+      "label": "Single Ride",
+      "description": "One-time ride pass, valid for 24 hours from activation",
+      "price": 1.50,
+      "validUntil": "2026-04-11T00:00:00.000Z"
+    },
+    "plan_002": {
+      "type": "monthly",
+      "label": "Monthly Pass",
+      "description": "Unlimited rides for 30 days from activation",
+      "price": 15.00,
+      "validUntil": "2026-05-10T00:00:00.000Z"
+    },
+    "plan_003": {
+      "type": "singleWay",
+      "label": "Single Ride",
+      "description": "One-time ride pass, valid for 24 hours from activation",
+      "price": 1.50,
+      "validUntil": "2026-03-01T00:00:00.000Z"
+    },
+    "plan_004": {
+      "type": "monthly",
+      "label": "Monthly Pass",
+      "description": "Unlimited rides for 30 days from activation",
+      "price": 15.00,
+      "validUntil": "2026-02-15T00:00:00.000Z"
+    }
+  }
+}
