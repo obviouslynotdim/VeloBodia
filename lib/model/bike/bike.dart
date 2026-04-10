@@ -8,4 +8,9 @@ class Bike {
     required this.id,
     required this.imageUrl,
   });
+
+  @override
+  String toString() {
+    return 'Bike(id: $id, name: $name, imageUrl: $imageUrl)';
+  }
 }

@@ -12,4 +12,9 @@ class BikeSlot {
     required this.isAvailable,
     this.bike,
   });
+
+  @override
+  String toString() {
+    return 'BikeSlot(id: $id, slotNumber: $slotNumber, isAvailable: $isAvailable, bike: $bike)';
+  }
 }

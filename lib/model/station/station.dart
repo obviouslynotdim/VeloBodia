@@ -18,4 +18,9 @@ class Station {
     required this.availableSlots,
     this.bikeslot,
   });
+
+  @override
+  String toString() {
+    return 'Station(id: $id, name: $name, latitude: $latitude, longitude: $longitude, totalSlots: $totalSlots, availableSlots: $availableSlots, bikeslot: $bikeslot)';
+  }  
 }
