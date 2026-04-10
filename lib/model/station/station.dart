@@ -1,4 +1,4 @@
-import 'bike_slot.dart';
+import 'package:velobodia/model/bike_slot/bike_slot.dart';
 
 class Station {
   final String id;
