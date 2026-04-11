@@ -2,7 +2,7 @@
   "users": {
     "demo_user": {
       "name": "Demo User",
-      "activePlanId": null
+      "activeSubscriptionId": null
     }
   },
 
@@ -221,7 +221,7 @@
     }
   },
 
-  "userPlans": {
+  "subscriptions": {
     "plan_1": {
       "type": "singleWay",
       "label": "Single Ride",

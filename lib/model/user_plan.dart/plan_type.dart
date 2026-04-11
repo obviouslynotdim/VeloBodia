@@ -1,1 +1,0 @@
-enum PlanType { ticket, subscription }

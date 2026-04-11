@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
 
 ///
 /// Definition of App colors.
@@ -24,17 +25,17 @@ class AppColors {
 /// Definition of App text styles.
 ///
 class AppTextStyles {
-  static TextStyle heading = const TextStyle(
+  static TextStyle heading = GoogleFonts.jost(
     fontSize: 40,
     fontWeight: FontWeight.w500,
   );
 
-  static TextStyle body = const TextStyle(
+  static TextStyle body = GoogleFonts.jost(
     fontSize: 30,
     fontWeight: FontWeight.w400,
   );
 
-  static TextStyle label = const TextStyle(
+  static TextStyle label = GoogleFonts.jost(
     fontSize: 20,
     fontWeight: FontWeight.w400,
   );
@@ -44,7 +45,8 @@ class AppTextStyles {
 /// Definition of App Theme.
 ///
 ThemeData appTheme = ThemeData(
-  fontFamily: 'Eesti',
   primaryColor: AppColors.primary,
   scaffoldBackgroundColor: Colors.white,
+  textTheme: GoogleFonts.jostTextTheme(),
+  primaryTextTheme: GoogleFonts.jostTextTheme(),
 );
