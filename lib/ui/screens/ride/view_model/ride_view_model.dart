@@ -1,20 +1,36 @@
 import 'package:flutter/foundation.dart';
 import 'package:latlong2/latlong.dart';
+import 'package:velobodia/data/repositories/station/station_repository.dart';
+import 'package:velobodia/model/station/station.dart';
 
 enum RideStatus { loading, success, error }
 
 class RideViewModel extends ChangeNotifier {
-  RideViewModel() {
+  RideViewModel({required this.stationRepository}) {
     _init();
   }
+
+  final StationRepository stationRepository;
 
   String _searchQuery = '';
   RideStatus status = RideStatus.loading;
   String? errorMessage;
+  List<Station> stations = <Station>[];
 
   String get searchQuery => _searchQuery;
 
   LatLng get phnomPenhCenter => const LatLng(11.5564, 104.9282);
+
+  List<Station> get filteredStations {
+    final String q = _searchQuery.trim().toLowerCase();
+    if (q.isEmpty) {
+      return stations;
+    }
+
+    return stations
+        .where((station) => station.name.toLowerCase().contains(q))
+        .toList();
+  }
 
   Future<void> _init() async {
     status = RideStatus.loading;
@@ -22,7 +38,7 @@ class RideViewModel extends ChangeNotifier {
     notifyListeners();
 
     try {
-      await Future<void>.delayed(const Duration(milliseconds: 450));
+      stations = await stationRepository.fetchStations();
       status = RideStatus.success;
     } catch (e) {
       errorMessage = e.toString().replaceFirst('Exception: ', '');

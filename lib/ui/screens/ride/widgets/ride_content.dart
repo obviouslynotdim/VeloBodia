@@ -44,7 +44,10 @@ class RideContent extends StatelessWidget {
       case RideStatus.success:
         return Stack(
           children: <Widget>[
-            RideMapWidget(center: viewModel.phnomPenhCenter),
+            RideMapWidget(
+              center: viewModel.phnomPenhCenter,
+              stations: viewModel.filteredStations,
+            ),
             SafeArea(
               child: Padding(
                 padding: const EdgeInsets.symmetric(
