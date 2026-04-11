@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:velobodia/model/station/station.dart';
 import 'package:velobodia/ui/screens/ride/view_model/ride_view_model.dart';
 import 'package:velobodia/ui/widgets/ride_map_widget.dart';
 import 'package:velobodia/ui/theme/theme.dart';
@@ -47,6 +48,8 @@ class RideContent extends StatelessWidget {
             RideMapWidget(
               center: viewModel.phnomPenhCenter,
               stations: viewModel.filteredStations,
+              focusTarget: viewModel.focusTarget,
+              focusTick: viewModel.focusTick,
             ),
             SafeArea(
               child: Padding(
@@ -54,35 +57,28 @@ class RideContent extends StatelessWidget {
                   horizontal: 12,
                   vertical: 8,
                 ),
-                child: Row(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: <Widget>[
-                    const SizedBox(width: 8),
-                    Expanded(
-                      child: DecoratedBox(
-                        decoration: BoxDecoration(
-                          color: Colors.white,
-                          borderRadius: BorderRadius.circular(22),
-                          border: Border.all(color: AppColors.primary),
-                          boxShadow: const <BoxShadow>[
-                            BoxShadow(
-                              color: Color(0x1A000000),
-                              blurRadius: 6,
-                              offset: Offset(0, 2),
-                            ),
-                          ],
-                        ),
-                        child: TextFormField(
-                          initialValue: viewModel.searchQuery,
-                          onChanged: viewModel.updateSearchQuery,
-                          decoration: const InputDecoration(
-                            hintText: 'Search station',
-                            prefixIcon: Icon(Icons.search),
-                            border: InputBorder.none,
-                            contentPadding: EdgeInsets.symmetric(vertical: 12),
+                    Row(
+                      children: <Widget>[
+                        const SizedBox(width: 8),
+                        Expanded(
+                          child: _SearchBar(
+                            query: viewModel.searchQuery,
+                            onChanged: viewModel.updateSearchQuery,
                           ),
                         ),
-                      ),
+                      ],
                     ),
+                    if (viewModel.searchQuery.trim().isNotEmpty)
+                      Padding(
+                        padding: const EdgeInsets.only(top: 8, left: 8, right: 0),
+                        child: _SearchResultsList(
+                          stations: viewModel.filteredStations,
+                          onStationTap: viewModel.focusOnStation,
+                        ),
+                      ),
                   ],
                 ),
               ),
@@ -90,5 +86,160 @@ class RideContent extends StatelessWidget {
           ],
         );
     }
+  }
+}
+
+class _SearchBar extends StatefulWidget {
+  const _SearchBar({required this.query, required this.onChanged});
+
+  final String query;
+  final ValueChanged<String> onChanged;
+
+  @override
+  State<_SearchBar> createState() => _SearchBarState();
+}
+
+class _SearchBarState extends State<_SearchBar> {
+  late final TextEditingController _controller;
+
+  @override
+  void initState() {
+    super.initState();
+    _controller = TextEditingController(text: widget.query);
+    _controller.addListener(_onTextChanged);
+  }
+
+  void _onTextChanged() {
+    setState(() {});
+  }
+
+  @override
+  void didUpdateWidget(covariant _SearchBar oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (widget.query != _controller.text) {
+      _controller.value = TextEditingValue(
+        text: widget.query,
+        selection: TextSelection.collapsed(offset: widget.query.length),
+      );
+    }
+  }
+
+  @override
+  void dispose() {
+    _controller.removeListener(_onTextChanged);
+    _controller.dispose();
+    super.dispose();
+  }
+
+  void _handleClear() {
+    _controller.clear();
+    widget.onChanged('');
+    FocusScope.of(context).unfocus();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(22),
+        border: Border.all(color: AppColors.primary),
+        boxShadow: const <BoxShadow>[
+          BoxShadow(
+            color: Color(0x1A000000),
+            blurRadius: 6,
+            offset: Offset(0, 2),
+          ),
+        ],
+      ),
+      child: TextField(
+        controller: _controller,
+        onChanged: widget.onChanged,
+        decoration: InputDecoration(
+          hintText: 'Search station',
+          prefixIcon: const Icon(Icons.search),
+          suffixIcon: _controller.text.isEmpty
+              ? null
+              : IconButton(
+                  icon: Icon(Icons.close, color: AppColors.iconNormal),
+                  onPressed: _handleClear,
+                  tooltip: 'Clear',
+                ),
+          border: InputBorder.none,
+          contentPadding: const EdgeInsets.symmetric(vertical: 12),
+        ),
+      ),
+    );
+  }
+}
+
+class _SearchResultsList extends StatelessWidget {
+  const _SearchResultsList({
+    required this.stations,
+    required this.onStationTap,
+  });
+
+  final List<Station> stations;
+  final ValueChanged<Station> onStationTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return ConstrainedBox(
+      constraints: const BoxConstraints(maxHeight: 320),
+      child: DecoratedBox(
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(16),
+          border: Border.all(color: AppColors.greyLight),
+          boxShadow: const <BoxShadow>[
+            BoxShadow(
+              color: Color(0x1A000000),
+              blurRadius: 6,
+              offset: Offset(0, 2),
+            ),
+          ],
+        ),
+        child: stations.isEmpty
+            ? Padding(
+                padding: const EdgeInsets.all(16),
+                child: Text(
+                  'No stations found',
+                  style: TextStyle(color: AppColors.textLight),
+                ),
+              )
+            : ListView.separated(
+                shrinkWrap: true,
+                padding: const EdgeInsets.symmetric(vertical: 4),
+                itemCount: stations.length,
+                separatorBuilder: (_, _) =>
+                    Divider(height: 1, color: AppColors.greyLight),
+                itemBuilder: (BuildContext context, int index) {
+                  final Station station = stations[index];
+                  return ListTile(
+                    onTap: () => onStationTap(station),
+                    leading: Icon(
+                      Icons.pedal_bike,
+                      color: AppColors.primary,
+                    ),
+                    title: Text(
+                      station.name,
+                      style: TextStyle(
+                        color: AppColors.text,
+                        fontWeight: FontWeight.w500,
+                      ),
+                    ),
+                    subtitle: Text(
+                      '${station.availableSlots}/${station.totalSlots} slots available',
+                      style: TextStyle(color: AppColors.textLight),
+                    ),
+                    trailing: Icon(
+                      Icons.chevron_right,
+                      color: AppColors.iconLight,
+                    ),
+                  );
+                },
+              ),
+      ),
+    );
   }
 }

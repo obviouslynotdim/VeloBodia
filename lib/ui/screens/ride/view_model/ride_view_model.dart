@@ -13,11 +13,15 @@ class RideViewModel extends ChangeNotifier {
   final StationRepository stationRepository;
 
   String _searchQuery = '';
+  LatLng? _focusTarget;
+  int _focusTick = 0;
   RideStatus status = RideStatus.loading;
   String? errorMessage;
   List<Station> stations = <Station>[];
 
   String get searchQuery => _searchQuery;
+  LatLng? get focusTarget => _focusTarget;
+  int get focusTick => _focusTick;
 
   LatLng get phnomPenhCenter => const LatLng(11.5564, 104.9282);
 
@@ -52,6 +56,13 @@ class RideViewModel extends ChangeNotifier {
 
   void updateSearchQuery(String value) {
     _searchQuery = value;
+    notifyListeners();
+  }
+
+  void focusOnStation(Station station) {
+    _focusTarget = LatLng(station.latitude, station.longitude);
+    _focusTick++;
+    _searchQuery = '';
     notifyListeners();
   }
 }

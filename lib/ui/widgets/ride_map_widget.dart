@@ -10,10 +10,14 @@ class RideMapWidget extends StatefulWidget {
     super.key,
     required this.center,
     required this.stations,
+    this.focusTarget,
+    this.focusTick = 0,
   });
 
   final ll.LatLng center;
   final List<Station> stations;
+  final ll.LatLng? focusTarget;
+  final int focusTick;
 
   @override
   State<RideMapWidget> createState() => _RideMapWidgetState();
@@ -21,9 +25,19 @@ class RideMapWidget extends StatefulWidget {
 
 class _RideMapWidgetState extends State<RideMapWidget> {
   static const double _defaultZoom = 14.2;
+  static const double _focusZoom = 17.0;
   static const double _defaultRotation = 0.0;
 
   final fm.MapController _mapController = fm.MapController();
+
+  @override
+  void didUpdateWidget(covariant RideMapWidget oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (widget.focusTarget != null &&
+        widget.focusTick != oldWidget.focusTick) {
+      _mapController.move(widget.focusTarget!, _focusZoom);
+    }
+  }
 
   @override
   void dispose() {
