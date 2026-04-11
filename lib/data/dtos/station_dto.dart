@@ -1,3 +1,4 @@
+import 'package:velobodia/model/bike_slot/bike_slot.dart';
 import 'package:velobodia/model/station/station.dart';
 
 class StationDto {
@@ -7,6 +8,7 @@ class StationDto {
   static const String longitudeKey = 'longitude';
   static const String availableSlotsKey = 'availableSlots';
   static const String totalSlotsKey = 'totalSlots';
+  static const String slotsKey = 'slots';
 
   static Station fromJson(String id, Map<String, dynamic> json) {
     assert(json[nameKey] is String);
@@ -15,6 +17,16 @@ class StationDto {
     assert(json[availableSlotsKey] is int);
     assert(json[totalSlotsKey] is int);
 
+    // Parse slots if available
+    List<BikeSlot> slots = <BikeSlot>[];
+    if (json.containsKey(slotsKey) && json[slotsKey] is Map) {
+      final Map<String, dynamic> slotsJson =
+          json[slotsKey] as Map<String, dynamic>;
+      for (final entry in slotsJson.entries) {
+        slots.add(_parseSlot(entry.key, entry.value as Map<String, dynamic>));
+      }
+    }
+
     return Station(
       id: id,
       name: json[nameKey],
@@ -22,6 +34,15 @@ class StationDto {
       longitude: (json[longitudeKey] as num).toDouble(),
       availableSlots: json[availableSlotsKey],
       totalSlots: json[totalSlotsKey],
+      slots: slots,
+    );
+  }
+
+  static BikeSlot _parseSlot(String slotId, Map<String, dynamic> json) {
+    return BikeSlot(
+      id: slotId,
+      slotNumber: json['slotNumber']?.toString() ?? slotId,
+      isAvailable: json['isAvailable'] as bool? ?? false,
     );
   }
 

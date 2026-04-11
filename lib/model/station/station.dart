@@ -8,6 +8,7 @@ class Station {
   final int totalSlots;
   final int availableSlots;
   final BikeSlot? bikeslot;
+  final List<BikeSlot> slots;
 
   const Station({
     required this.id,
@@ -17,6 +18,7 @@ class Station {
     required this.totalSlots,
     required this.availableSlots,
     this.bikeslot,
+    this.slots = const <BikeSlot>[],
   });
 
   @override
