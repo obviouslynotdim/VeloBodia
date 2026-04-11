@@ -1,5 +1,5 @@
-import '../../../model/bike/bike.dart';
-import '../../../model/bike_slot/bike_slot.dart';
+import 'package:velobodia/model/bike/bike.dart';
+import 'package:velobodia/model/bike_slot/bike_slot.dart';
 import 'bike_repository.dart';
 
 class BikeRepositoryMock implements BikeRepository {

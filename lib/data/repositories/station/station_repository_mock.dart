@@ -1,4 +1,4 @@
-import '../../../model/station/station.dart';
+import 'package:velobodia/model/station/station.dart';
 import 'station_repository.dart';
 
 class StationRepositoryMock implements StationRepository {
