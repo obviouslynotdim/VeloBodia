@@ -50,7 +50,7 @@ class _StationPin extends StatelessWidget {
           child: Icon(Icons.location_on, color: color, size: 52),
         ),
         Positioned(
-          top: 11,
+          top: 10,
           left: 15,
           child: Container(
             width: 26,
