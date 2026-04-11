@@ -32,7 +32,7 @@ class _MyAppState extends State<MyApp> {
   int _currentIndex = 0;
   final List<Widget> _pages = <Widget>[
     const RideScreen(),
-    const SettingsScreen(),
+    const SubscriptionScreen(),
   ];
 
   @override

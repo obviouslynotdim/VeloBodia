@@ -2,12 +2,17 @@ import 'package:provider/provider.dart';
 import 'package:provider/single_child_widget.dart';
 import 'package:velobodia/data/repositories/station/station_repository.dart';
 import 'package:velobodia/data/repositories/station/station_repository_firebase.dart';
+import 'package:velobodia/data/repositories/subscription/subscription_repository.dart';
+import 'package:velobodia/data/repositories/subscription/subscription_repository_mock.dart';
 import 'package:velobodia/main_common.dart';
 import 'package:velobodia/ui/states/settings_state.dart';
 
 List<SingleChildWidget> get devProviders {
   return <SingleChildWidget>[
     Provider<StationRepository>(create: (_) => StationRepositoryFirebase()),
+    Provider<SubscriptionRepository>(
+      create: (_) => SubscriptionRepositoryMock(),
+    ),
     ChangeNotifierProvider<AppSettingsState>(create: (_) => AppSettingsState()),
   ];
 }
