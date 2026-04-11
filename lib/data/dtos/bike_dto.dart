@@ -1,6 +1,32 @@
 import 'package:velobodia/model/bike/bike.dart';
 import 'package:velobodia/model/bike_slot/bike_slot.dart';
 
+class BikeDto {
+  static const String idKey = 'id';
+  static const String nameKey = 'name';
+  static const String imageUrlKey = 'imageUrl';
+
+  static Bike fromJson(String id, Map<String, dynamic> json) {
+    assert(json[nameKey] is String);
+    assert(json[imageUrlKey] is String);
+
+    return Bike(
+      id: id,
+      name: json[nameKey],
+      imageUrl: json[imageUrlKey],
+    );
+  }
+
+  /// Convert Bike to JSON
+  Map<String, dynamic> toJson(Bike bike) {
+    return {
+      idKey: bike.id,
+      nameKey: bike.name,
+      imageUrlKey: bike.imageUrl,
+    };
+  }
+}
+
 class BikeSlotDto {
   static const String idKey = 'id';
   static const String slotNumberKey = 'slotNumber';
@@ -41,3 +67,4 @@ class BikeSlotDto {
     };
   }
 }
+
