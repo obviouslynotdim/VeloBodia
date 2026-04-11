@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 import 'package:velobodia/ui/screens/subscription/subscription_screen.dart';
 import 'package:velobodia/ui/screens/subscription/view_model/subscription_view_model.dart';
 import 'package:velobodia/ui/screens/subscription/widgets/subscription_tile.dart';
+import 'package:velobodia/ui/states/subscription_state.dart';
 import 'package:velobodia/ui/theme/theme.dart';
 
 class SubscriptionContent extends StatelessWidget {
@@ -12,6 +13,8 @@ class SubscriptionContent extends StatelessWidget {
   Widget build(BuildContext context) {
     final SubscriptionViewModel viewModel = context
         .watch<SubscriptionViewModel>();
+    final SubscriptionState subscriptionState = context
+        .watch<SubscriptionState>();
 
     return Scaffold(
       backgroundColor: Colors.white,
@@ -28,11 +31,17 @@ class SubscriptionContent extends StatelessWidget {
           ),
         ),
       ),
-      body: SafeArea(child: _buildBody(context, viewModel)),
+      body: SafeArea(
+        child: _buildBody(context, viewModel, subscriptionState),
+      ),
     );
   }
 
-  Widget _buildBody(BuildContext context, SubscriptionViewModel viewModel) {
+  Widget _buildBody(
+    BuildContext context,
+    SubscriptionViewModel viewModel,
+    SubscriptionState subscriptionState,
+  ) {
     switch (viewModel.status) {
       case SubscriptionStatus.loading:
         return const Center(child: CircularProgressIndicator());
@@ -81,6 +90,7 @@ class SubscriptionContent extends StatelessWidget {
                     subscription: subscription,
                     isSelected:
                         subscription.id == viewModel.selectedSubscriptionId,
+                    isCurrent: subscriptionState.isActiveId(subscription.id),
                     onTap: () =>
                         viewModel.selectSubscription(subscription.id),
                   ),

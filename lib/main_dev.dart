@@ -6,6 +6,7 @@ import 'package:velobodia/data/repositories/subscription/subscription_repository
 import 'package:velobodia/data/repositories/subscription/subscription_repository_mock.dart';
 import 'package:velobodia/main_common.dart';
 import 'package:velobodia/ui/states/settings_state.dart';
+import 'package:velobodia/ui/states/subscription_state.dart';
 
 List<SingleChildWidget> get devProviders {
   return <SingleChildWidget>[
@@ -14,6 +15,7 @@ List<SingleChildWidget> get devProviders {
       create: (_) => SubscriptionRepositoryMock(),
     ),
     ChangeNotifierProvider<AppSettingsState>(create: (_) => AppSettingsState()),
+    ChangeNotifierProvider<SubscriptionState>(create: (_) => SubscriptionState()),
   ];
 }
 

@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 import 'package:velobodia/model/subscription/subscription.dart';
+import 'package:velobodia/ui/states/subscription_state.dart';
 import 'package:velobodia/ui/theme/theme.dart';
 
 const List<String> _monthAbbreviations = <String>[
@@ -46,7 +48,8 @@ class _PaymentScreenState extends State<PaymentScreen> {
     await Future<void>.delayed(const Duration(milliseconds: 600));
 
     if (!mounted) return;
-    setState(() => _isProcessing = false);
+    context.read<SubscriptionState>().setActive(widget.subscription);
+    Navigator.of(context).pop();
   }
 
   @override

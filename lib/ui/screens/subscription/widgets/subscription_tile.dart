@@ -7,11 +7,13 @@ class SubscriptionTile extends StatelessWidget {
     super.key,
     required this.subscription,
     required this.isSelected,
+    required this.isCurrent,
     required this.onTap,
   });
 
   final Subscription subscription;
   final bool isSelected;
+  final bool isCurrent;
   final VoidCallback onTap;
 
   @override
@@ -27,11 +29,10 @@ class SubscriptionTile extends StatelessWidget {
     return Material(
       color: Colors.white,
       borderRadius: BorderRadius.circular(14),
+      clipBehavior: Clip.antiAlias,
       child: InkWell(
         onTap: onTap,
-        borderRadius: BorderRadius.circular(14),
         child: Container(
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
           decoration: BoxDecoration(
             color: Colors.white,
             borderRadius: BorderRadius.circular(14),
@@ -42,47 +43,60 @@ class SubscriptionTile extends StatelessWidget {
               width: isSelected ? 2 : 1.5,
             ),
           ),
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.center,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            mainAxisSize: MainAxisSize.min,
             children: <Widget>[
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  mainAxisSize: MainAxisSize.min,
+              if (isCurrent) const _CurrentPlanStrip(),
+              Padding(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 16,
+                  vertical: 14,
+                ),
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.center,
                   children: <Widget>[
-                    Text(
-                      subscription.label,
-                      style: const TextStyle(
-                        fontSize: 15,
-                        fontWeight: FontWeight.w700,
-                        color: Colors.black,
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        mainAxisSize: MainAxisSize.min,
+                        children: <Widget>[
+                          Text(
+                            subscription.label,
+                            style: const TextStyle(
+                              fontSize: 15,
+                              fontWeight: FontWeight.w700,
+                              color: Colors.black,
+                            ),
+                          ),
+                          const SizedBox(height: 6),
+                          Text(
+                            primaryLine,
+                            style: const TextStyle(
+                              fontSize: 12.5,
+                              color: Colors.black,
+                            ),
+                          ),
+                          if (secondaryLine.isNotEmpty) ...<Widget>[
+                            const SizedBox(height: 2),
+                            Text(
+                              secondaryLine,
+                              style: const TextStyle(
+                                fontSize: 11.5,
+                                color: Colors.black,
+                              ),
+                            ),
+                          ],
+                        ],
                       ),
                     ),
-                    const SizedBox(height: 6),
-                    Text(
-                      primaryLine,
-                      style: const TextStyle(
-                        fontSize: 12.5,
-                        color: Colors.black,
-                      ),
+                    const SizedBox(width: 12),
+                    _PriceLabel(
+                      price: subscription.price,
+                      unit: _priceUnit(subscription.label),
                     ),
-                    if (secondaryLine.isNotEmpty) ...<Widget>[
-                      const SizedBox(height: 2),
-                      Text(
-                        secondaryLine,
-                        style: const TextStyle(
-                          fontSize: 11.5,
-                          color: Colors.black,
-                        ),
-                      ),
-                    ],
                   ],
                 ),
-              ),
-              const SizedBox(width: 12),
-              _PriceLabel(
-                price: subscription.price,
-                unit: _priceUnit(subscription.label),
               ),
             ],
           ),
@@ -97,6 +111,27 @@ class SubscriptionTile extends StatelessWidget {
     if (l.contains('month')) return '/month';
     if (l.contains('annual') || l.contains('year')) return '/year';
     return '';
+  }
+}
+
+class _CurrentPlanStrip extends StatelessWidget {
+  const _CurrentPlanStrip();
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+      color: AppColors.primary,
+      child: const Text(
+        'Current Plan',
+        style: TextStyle(
+          color: Colors.white,
+          fontSize: 13,
+          fontWeight: FontWeight.w700,
+        ),
+      ),
+    );
   }
 }
 
