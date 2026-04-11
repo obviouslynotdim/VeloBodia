@@ -15,7 +15,6 @@ class SubscriptionViewModel extends ChangeNotifier {
   String? errorMessage;
   List<Subscription> subscriptions = <Subscription>[];
   String? selectedSubscriptionId;
-  bool isSaving = false;
 
   Subscription? get selectedSubscription {
     if (selectedSubscriptionId == null) return null;
@@ -46,18 +45,6 @@ class SubscriptionViewModel extends ChangeNotifier {
   void selectSubscription(String id) {
     if (selectedSubscriptionId == id) return;
     selectedSubscriptionId = id;
-    notifyListeners();
-  }
-
-  Future<void> confirmSelection() async {
-    final String? id = selectedSubscriptionId;
-    if (id == null || isSaving) return;
-
-    isSaving = true;
-    errorMessage = null;
-    notifyListeners();
-
-    isSaving = false;
     notifyListeners();
   }
 }

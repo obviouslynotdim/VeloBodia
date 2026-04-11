@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:velobodia/ui/screens/subscription/subscription_screen.dart';
 import 'package:velobodia/ui/screens/subscription/view_model/subscription_view_model.dart';
 import 'package:velobodia/ui/screens/subscription/widgets/subscription_tile.dart';
 import 'package:velobodia/ui/theme/theme.dart';
@@ -89,10 +90,14 @@ class SubscriptionContent extends StatelessWidget {
               Align(
                 alignment: Alignment.centerRight,
                 child: _NextButton(
-                  isLoading: viewModel.isSaving,
-                  onPressed: viewModel.selectedSubscriptionId == null
+                  onPressed: viewModel.selectedSubscription == null
                       ? null
-                      : viewModel.confirmSelection,
+                      : () {
+                          Navigator.of(context).pushNamed(
+                            SubscriptionRoutes.payment,
+                            arguments: viewModel.selectedSubscription,
+                          );
+                        },
                 ),
               ),
             ],
@@ -181,9 +186,8 @@ class _SelectAPassHeader extends StatelessWidget {
 }
 
 class _NextButton extends StatelessWidget {
-  const _NextButton({required this.isLoading, required this.onPressed});
+  const _NextButton({required this.onPressed});
 
-  final bool isLoading;
   final VoidCallback? onPressed;
 
   @override
@@ -192,7 +196,7 @@ class _NextButton extends StatelessWidget {
       height: 44,
       width: 120,
       child: ElevatedButton(
-        onPressed: isLoading ? null : onPressed,
+        onPressed: onPressed,
         style: ElevatedButton.styleFrom(
           backgroundColor: AppColors.primary,
           foregroundColor: Colors.white,
@@ -203,19 +207,10 @@ class _NextButton extends StatelessWidget {
             borderRadius: BorderRadius.circular(10),
           ),
         ),
-        child: isLoading
-            ? const SizedBox(
-                width: 20,
-                height: 20,
-                child: CircularProgressIndicator(
-                  strokeWidth: 2,
-                  color: Colors.white,
-                ),
-              )
-            : const Text(
-                'Next',
-                style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
-              ),
+        child: const Text(
+          'Next',
+          style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
+        ),
       ),
     );
   }
