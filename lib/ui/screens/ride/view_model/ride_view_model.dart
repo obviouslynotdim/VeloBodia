@@ -65,4 +65,10 @@ class RideViewModel extends ChangeNotifier {
     _searchQuery = '';
     notifyListeners();
   }
+
+  void selectStationFromMap(Station station) {
+    _focusTarget = LatLng(station.latitude, station.longitude);
+    _focusTick++;
+    notifyListeners();
+  }
 }

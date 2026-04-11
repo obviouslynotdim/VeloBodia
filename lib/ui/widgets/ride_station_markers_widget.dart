@@ -4,9 +4,14 @@ import 'package:latlong2/latlong.dart' as ll;
 import 'package:velobodia/model/station/station.dart';
 
 class RideStationMarkersWidget extends StatelessWidget {
-  const RideStationMarkersWidget({super.key, required this.stations});
+  const RideStationMarkersWidget({
+    super.key,
+    required this.stations,
+    this.onMarkerTap,
+  });
 
   final List<Station> stations;
+  final ValueChanged<Station>? onMarkerTap;
 
   @override
   Widget build(BuildContext context) {
@@ -20,11 +25,14 @@ class RideStationMarkersWidget extends StatelessWidget {
           point: ll.LatLng(station.latitude, station.longitude),
           child: Tooltip(
             message: '${station.name} - ${station.availableSlots} bikes',
-            child: _StationPin(
-              count: station.availableSlots,
-              color: hasBike
-                  ? const Color(0xFFFF5948)
-                  : const Color(0xFF4A4A4A),
+            child: GestureDetector(
+              onTap: () => onMarkerTap?.call(station),
+              child: _StationPin(
+                count: station.availableSlots,
+                color: hasBike
+                    ? const Color(0xFFFF5948)
+                    : const Color(0xFF4A4A4A),
+              ),
             ),
           ),
         );

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:velobodia/model/station/station.dart';
 import 'package:velobodia/ui/screens/ride/view_model/ride_view_model.dart';
+import 'package:velobodia/ui/screens/station_detail/station_detail_screen.dart';
 import 'package:velobodia/ui/widgets/ride_map_widget.dart';
 import 'package:velobodia/ui/theme/theme.dart';
 
@@ -50,6 +51,8 @@ class RideContent extends StatelessWidget {
               stations: viewModel.filteredStations,
               focusTarget: viewModel.focusTarget,
               focusTick: viewModel.focusTick,
+              onMarkerTap: (station) =>
+                  _navigateToStationDetail(context, station),
             ),
             SafeArea(
               child: Padding(
@@ -86,6 +89,17 @@ class RideContent extends StatelessWidget {
           ],
         );
     }
+  }
+
+  void _navigateToStationDetail(
+    BuildContext context,
+    Station station,
+  ) {
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (context) => StationDetailScreen(stationId: station.id),
+      ),
+    );
   }
 }
 

@@ -12,12 +12,14 @@ class RideMapWidget extends StatefulWidget {
     required this.stations,
     this.focusTarget,
     this.focusTick = 0,
+    this.onMarkerTap,
   });
 
   final ll.LatLng center;
   final List<Station> stations;
   final ll.LatLng? focusTarget;
   final int focusTick;
+  final ValueChanged<Station>? onMarkerTap;
 
   @override
   State<RideMapWidget> createState() => _RideMapWidgetState();
@@ -64,7 +66,10 @@ class _RideMapWidgetState extends State<RideMapWidget> {
               maxZoom: 20,
               userAgentPackageName: 'com.velobodia.app',
             ),
-            RideStationMarkersWidget(stations: widget.stations),
+            RideStationMarkersWidget(
+              stations: widget.stations,
+              onMarkerTap: widget.onMarkerTap,
+            ),
           ],
         ),
         Positioned(
