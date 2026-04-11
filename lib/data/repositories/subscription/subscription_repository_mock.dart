@@ -21,7 +21,6 @@ class SubscriptionRepositoryMock implements SubscriptionRepository {
 
   @override
   Future<List<Subscription>> fetchSubscriptions() async {
-    final DateTime now = DateTime.now();
     return Future.delayed(
       const Duration(milliseconds: 300),
       () => <Subscription>[
@@ -30,24 +29,21 @@ class SubscriptionRepositoryMock implements SubscriptionRepository {
           label: 'Day Pass',
           description: 'Unlimited 30 minutes rides\nValid for 24 hours',
           price: 3,
-          validUntil: now.add(const Duration(days: 1)),
-          isActive: false,
+          duration: const Duration(days: 1),
         ),
         Subscription(
           id: 'monthly_pass',
           label: 'Monthly Pass - Best Deal',
           description: 'Unlimited 45 minutes rides\nValid for 1 month',
           price: 25,
-          validUntil: now.add(const Duration(days: 30)),
-          isActive: false,
+          duration: const Duration(days: 30),
         ),
         Subscription(
           id: 'annual_pass',
           label: 'Annual Pass',
           description: 'Unlimited 45 minutes rides\nValid for 1 year',
           price: 50,
-          validUntil: now.add(const Duration(days: 365)),
-          isActive: false,
+          duration: const Duration(days: 365),
         ),
       ],
     );

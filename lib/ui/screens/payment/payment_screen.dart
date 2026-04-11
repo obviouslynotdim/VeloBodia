@@ -82,7 +82,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
               _SummaryCard(
                 planLabel: _planLabel,
                 startsAt: _startsAt,
-                expiresAt: widget.subscription.validUntil,
+                expiresAt: _startsAt.add(widget.subscription.duration),
                 totalDue: widget.subscription.price,
               ),
               const SizedBox(height: 12),

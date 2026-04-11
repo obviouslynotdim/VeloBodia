@@ -45,6 +45,7 @@ class SubscriptionRepositoryFirebase implements SubscriptionRepository {
       for (final entry in subscriptionsJson.entries) {
         result.add(SubscriptionDto.fromJson(entry.key, entry.value));
       }
+      result.sort((a, b) => a.duration.compareTo(b.duration));
       return result;
     } else {
       throw Exception('Failed to load subscriptions');

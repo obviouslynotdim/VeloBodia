@@ -5,23 +5,20 @@ class SubscriptionDto {
   static const String labelKey = 'label';
   static const String descriptionKey = 'description';
   static const String priceKey = 'price';
-  static const String validUntilKey = 'validUntil';
+  static const String durationInDaysKey = 'durationInDays';
 
   static Subscription fromJson(String id, Map<String, dynamic> json) {
     assert(json[labelKey] is String);
     assert(json[descriptionKey] is String);
     assert(json[priceKey] is num);
-    assert(json[validUntilKey] is String);
-
-    final validUntil = DateTime.parse(json[validUntilKey]);
+    assert(json[durationInDaysKey] is num);
 
     return Subscription(
       id: id,
       label: json[labelKey],
       description: json[descriptionKey],
       price: (json[priceKey] as num).toDouble(),
-      validUntil: validUntil,
-      isActive: validUntil.isAfter(DateTime.now()),
+      duration: Duration(days: (json[durationInDaysKey] as num).toInt()),
     );
   }
 
@@ -31,7 +28,7 @@ class SubscriptionDto {
       labelKey: subscription.label,
       descriptionKey: subscription.description,
       priceKey: subscription.price,
-      validUntilKey: subscription.validUntil.toIso8601String(),
+      durationInDaysKey: subscription.duration.inDays,
     };
   }
 }
