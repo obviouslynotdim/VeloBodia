@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:velobodia/ui/screens/booking/booking_screen.dart';
+import 'package:velobodia/ui/screens/station_detail/station_detail_screen.dart';
 import 'package:velobodia/ui/screens/station_detail/view_model/station_detail_view_model.dart';
 import 'package:velobodia/ui/screens/station_detail/widgets/station_detail_tile.dart';
+import 'package:velobodia/ui/states/subscription_state.dart';
 import 'package:velobodia/ui/theme/theme.dart';
 
 class StationDetailContent extends StatelessWidget {
@@ -265,7 +268,29 @@ class StationDetailContent extends StatelessWidget {
                       width: 100,
                       child: ElevatedButton(
                         onPressed: !viewModel.selectedSlot!.isAvailable
-                            ? () {}
+                            ? () {
+                                final activeSubscription = context
+                                    .read<SubscriptionState>()
+                                    .active;
+                                if (activeSubscription == null) {
+                                  Navigator.of(context, rootNavigator: true)
+                                      .pushNamedAndRemoveUntil(
+                                    '/subscription',
+                                    (route) => false,
+                                  );
+                                } else if (viewModel.station != null &&
+                                    viewModel.selectedSlot != null) {
+                                  Navigator.of(context).push(
+                                    MaterialPageRoute<void>(
+                                      builder: (context) => BookingScreen(
+                                        stationId: viewModel.station!.id,
+                                        slotId: viewModel.selectedSlot!.id,
+                                        subscriptionId: activeSubscription.id,
+                                      ),
+                                    ),
+                                  );
+                                }
+                              }
                             : null,
                         style: ElevatedButton.styleFrom(
                           backgroundColor: AppColors.primary,

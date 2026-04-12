@@ -109,6 +109,9 @@ class StationRepositoryFirebase implements StationRepository {
               id: '${stationId}_${entry.key}',
               slotNumber: slotData['slotNumber']?.toString() ?? entry.key,
               isAvailable: slotData['isAvailable'] as bool? ?? false,
+              bikeId: slotData['bikeId'] as String?,
+              bikeName: slotData['bikeName'] as String?,
+              bikeImage: slotData['bikeImage'] as String?,
             );
             slots.add(slot);
           }

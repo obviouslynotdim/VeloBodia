@@ -13,9 +13,7 @@ class BookingContent extends StatelessWidget {
 
     return Scaffold(
       backgroundColor: Colors.white,
-      body: SafeArea(
-        child: _buildBody(context, viewModel),
-      ),
+      body: SafeArea(child: _buildBody(context, viewModel)),
     );
   }
 
@@ -59,7 +57,6 @@ class BookingContent extends StatelessWidget {
 
         return Column(
           children: <Widget>[
-            // Top search bar
             Padding(
               padding: const EdgeInsets.fromLTRB(16, 12, 16, 16),
               child: Row(
@@ -108,14 +105,12 @@ class BookingContent extends StatelessWidget {
               ),
             ),
 
-            // Scrollable content
             Expanded(
               child: SingleChildScrollView(
                 padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.center,
                   children: <Widget>[
-                    // Bike image area (light grey border)
                     Container(
                       width: double.infinity,
                       height: 250,
@@ -125,7 +120,8 @@ class BookingContent extends StatelessWidget {
                           width: 2,
                         ),
                         borderRadius: BorderRadius.circular(8),
-                        image: viewModel.selectedSlot!.bikeImage != null &&
+                        image:
+                            viewModel.selectedSlot!.bikeImage != null &&
                                 viewModel.selectedSlot!.bikeImage!.isNotEmpty
                             ? DecorationImage(
                                 image: NetworkImage(
@@ -135,7 +131,8 @@ class BookingContent extends StatelessWidget {
                               )
                             : null,
                       ),
-                      child: viewModel.selectedSlot!.bikeImage == null ||
+                      child:
+                          viewModel.selectedSlot!.bikeImage == null ||
                               viewModel.selectedSlot!.bikeImage!.isEmpty
                           ? Center(
                               child: Icon(
@@ -148,7 +145,6 @@ class BookingContent extends StatelessWidget {
                     ),
                     const SizedBox(height: 24),
 
-                    // Station code (grey, small)
                     Text(
                       'STATION ${viewModel.stationCode.replaceFirst('STATION_', '')}',
                       style: TextStyle(
@@ -159,7 +155,6 @@ class BookingContent extends StatelessWidget {
                     ),
                     const SizedBox(height: 8),
 
-                    // Station name (large, centered, bold)
                     Text(
                       viewModel.stationName,
                       textAlign: TextAlign.center,
@@ -171,7 +166,6 @@ class BookingContent extends StatelessWidget {
                     ),
                     const SizedBox(height: 24),
 
-                    // Booking detail card
                     BookingDetailCard(
                       slot: viewModel.selectedSlot!,
                       duration: '10 min',
@@ -181,7 +175,6 @@ class BookingContent extends StatelessWidget {
                     ),
                     const SizedBox(height: 24),
 
-                    // Pass section label
                     Align(
                       alignment: Alignment.centerLeft,
                       child: Text(
@@ -196,7 +189,6 @@ class BookingContent extends StatelessWidget {
                     ),
                     const SizedBox(height: 12),
 
-                    // Pass card
                     PassCard(subscription: viewModel.activeSubscription!),
                     const SizedBox(height: 24),
                   ],
@@ -204,7 +196,6 @@ class BookingContent extends StatelessWidget {
               ),
             ),
 
-            // Bottom swipe-to-ride control
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
               child: SwipeToRideControl(

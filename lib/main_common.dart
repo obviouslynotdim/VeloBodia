@@ -16,24 +16,41 @@ void mainCommon(List<SingleChildWidget> providers) {
         debugShowCheckedModeBanner: false,
         theme: appTheme,
         home: const MyApp(),
+        onGenerateRoute: (RouteSettings settings) {
+          if (settings.name == '/subscription') {
+            return MaterialPageRoute<void>(
+              builder: (context) => MyApp(initialTab: 1),
+              settings: settings,
+            );
+          }
+          return null;
+        },
       ),
     ),
   );
 }
 
 class MyApp extends StatefulWidget {
-  const MyApp({super.key});
+  const MyApp({super.key, this.initialTab = 0});
+
+  final int initialTab;
 
   @override
   State<MyApp> createState() => _MyAppState();
 }
 
 class _MyAppState extends State<MyApp> {
-  int _currentIndex = 0;
+  late int _currentIndex;
   final List<Widget> _pages = <Widget>[
     const RideScreen(),
     const SubscriptionScreen(),
   ];
+
+  @override
+  void initState() {
+    super.initState();
+    _currentIndex = widget.initialTab;
+  }
 
   @override
   Widget build(BuildContext context) {

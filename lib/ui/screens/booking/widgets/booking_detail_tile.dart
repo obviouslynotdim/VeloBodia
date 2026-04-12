@@ -45,7 +45,7 @@ class BookingDetailCard extends StatelessWidget {
             ),
           ),
           const SizedBox(width: 16),
-          // Change button
+
           GestureDetector(
             onTap: onChangeTap,
             child: Text(
@@ -63,7 +63,6 @@ class BookingDetailCard extends StatelessWidget {
   }
 }
 
-/// Card displaying subscription/pass information
 class PassCard extends StatelessWidget {
   const PassCard({super.key, required this.subscription});
 
@@ -83,7 +82,6 @@ class PassCard extends StatelessWidget {
       ),
       child: Row(
         children: <Widget>[
-          // Wallet icon
           Container(
             padding: const EdgeInsets.all(12),
             decoration: BoxDecoration(
@@ -97,7 +95,6 @@ class PassCard extends StatelessWidget {
             ),
           ),
           const SizedBox(width: 16),
-          // Pass details
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -127,7 +124,6 @@ class PassCard extends StatelessWidget {
             ),
           ),
           const SizedBox(width: 12),
-          // Checkmark icon
           Container(
             padding: const EdgeInsets.all(8),
             decoration: BoxDecoration(
@@ -142,7 +138,7 @@ class PassCard extends StatelessWidget {
   }
 }
 
-/// Swipe-to-ride control with slider animation
+/// Swipe to ride
 class SwipeToRideControl extends StatefulWidget {
   const SwipeToRideControl({super.key, required this.onSwipeComplete});
 
@@ -199,7 +195,6 @@ class _SwipeToRideControlState extends State<SwipeToRideControl> {
                 color: AppColors.primary,
               ),
             ),
-            // Slider thumb
             Align(
               alignment: Alignment.centerLeft,
               child: Transform.translate(
@@ -210,7 +205,10 @@ class _SwipeToRideControlState extends State<SwipeToRideControl> {
                   decoration: BoxDecoration(
                     color: Colors.white,
                     borderRadius: BorderRadius.circular(40),
-                    border: Border.all(color: const Color(0xFFE8E8E8), width: 2),
+                    border: Border.all(
+                      color: const Color(0xFFE8E8E8),
+                      width: 2,
+                    ),
                   ),
                   child: Icon(
                     Icons.chevron_right,
