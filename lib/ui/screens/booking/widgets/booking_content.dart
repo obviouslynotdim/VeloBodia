@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 import 'package:velobodia/ui/screens/booking/view_model/booking_view_model.dart';
 import 'package:velobodia/ui/screens/booking/widgets/booking_detail_tile.dart';
 import 'package:velobodia/ui/theme/theme.dart';
+import 'package:velobodia/ui/utils/animation_utils.dart';
 
 class BookingContent extends StatelessWidget {
   const BookingContent({super.key});
