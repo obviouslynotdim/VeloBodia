@@ -4,10 +4,10 @@ import 'package:velobodia/model/station/station.dart';
 import 'package:velobodia/ui/screens/ride/view_model/ride_view_model.dart';
 import 'package:velobodia/ui/screens/station_detail/station_detail_screen.dart';
 import 'package:velobodia/ui/states/ride_state.dart';
-import 'package:velobodia/ui/widgets/active_ride_banner.dart';
-import 'package:velobodia/ui/widgets/ride_completed_overlay.dart';
-import 'package:velobodia/ui/widgets/ride_map_widget.dart';
-import 'package:velobodia/ui/widgets/ride_unlocked_overlay.dart';
+import 'package:velobodia/ui/widgets/ride/active_ride_banner.dart';
+import 'package:velobodia/ui/widgets/ride/ride_completed_overlay.dart';
+import 'package:velobodia/ui/widgets/ride/ride_map_widget.dart';
+import 'package:velobodia/ui/widgets/ride/ride_unlocked_overlay.dart';
 import 'package:velobodia/ui/theme/theme.dart';
 
 class RideContent extends StatefulWidget {
