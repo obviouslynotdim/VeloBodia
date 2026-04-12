@@ -6,6 +6,7 @@ class SubscriptionDto {
   static const String descriptionKey = 'description';
   static const String priceKey = 'price';
   static const String durationInDaysKey = 'durationInDays';
+  static const String rideDurationInMinutesKey = 'rideDurationInMinutes';
 
   static Subscription fromJson(String id, Map<String, dynamic> json) {
     assert(json[labelKey] is String);
@@ -19,6 +20,9 @@ class SubscriptionDto {
       description: json[descriptionKey],
       price: (json[priceKey] as num).toDouble(),
       duration: Duration(days: (json[durationInDaysKey] as num).toInt()),
+      rideDuration: Duration(
+        minutes: (json[rideDurationInMinutesKey] as num?)?.toInt() ?? 30,
+      ),
     );
   }
 
@@ -29,6 +33,7 @@ class SubscriptionDto {
       descriptionKey: subscription.description,
       priceKey: subscription.price,
       durationInDaysKey: subscription.duration.inDays,
+      rideDurationInMinutesKey: subscription.rideDuration.inMinutes,
     };
   }
 }

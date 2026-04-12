@@ -36,6 +36,11 @@ class BookingViewModel extends ChangeNotifier {
   String get stationName => station?.name ?? '';
   int get availableBikes => station?.availableSlots ?? 0;
   Bike? get selectedBike => bikeDetails;
+  String get rideDurationLabel {
+    final minutes = activeSubscription?.rideDuration.inMinutes;
+    if (minutes == null) return '--';
+    return '$minutes min';
+  }
 
   Future<void> _init() async {
     status = BookingStatus.loading;

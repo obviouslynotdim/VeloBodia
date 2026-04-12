@@ -37,6 +37,7 @@ class SubscriptionRepositoryMock implements SubscriptionRepository {
           description: 'Unlimited 30 minutes rides\nValid for 24 hours',
           price: 3,
           duration: const Duration(days: 1),
+          rideDuration: const Duration(minutes: 30),
         ),
         Subscription(
           id: 'monthly_pass',
@@ -44,6 +45,7 @@ class SubscriptionRepositoryMock implements SubscriptionRepository {
           description: 'Unlimited 45 minutes rides\nValid for 1 month',
           price: 25,
           duration: const Duration(days: 30),
+          rideDuration: const Duration(minutes: 45),
         ),
         Subscription(
           id: 'annual_pass',
@@ -51,6 +53,7 @@ class SubscriptionRepositoryMock implements SubscriptionRepository {
           description: 'Unlimited 45 minutes rides\nValid for 1 year',
           price: 50,
           duration: const Duration(days: 365),
+          rideDuration: const Duration(minutes: 45),
         ),
       ],
     );

@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 import 'package:velobodia/ui/screens/booking/booking_screen.dart';
 import 'package:velobodia/ui/screens/station_detail/view_model/station_detail_view_model.dart';
 import 'package:velobodia/ui/screens/station_detail/widgets/station_detail_tile.dart';
+import 'package:velobodia/ui/states/ride_state.dart';
 import 'package:velobodia/ui/states/subscription_state.dart';
 import 'package:velobodia/ui/theme/theme.dart';
 
@@ -138,6 +139,9 @@ class StationDetailContent extends StatelessWidget {
                   final hasSubscription = context
                       .watch<SubscriptionState>()
                       .hasActive;
+                  final hasActiveRide = context
+                      .watch<RideState>()
+                      .hasActiveRide;
                   final slotHasBike = !viewModel.selectedSlot!.isAvailable;
 
                   return Container(
@@ -194,7 +198,7 @@ class StationDetailContent extends StatelessWidget {
                           height: 44,
                           width: 110,
                           child: ElevatedButton(
-                            onPressed: slotHasBike
+                            onPressed: slotHasBike && !hasActiveRide
                                 ? () async {
                                     if (!hasSubscription) {
                                       Navigator.of(
