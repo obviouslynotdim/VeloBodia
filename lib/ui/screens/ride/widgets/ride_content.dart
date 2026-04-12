@@ -20,6 +20,7 @@ class RideContent extends StatefulWidget {
 class _RideContentState extends State<RideContent> {
   bool _showUnlockOverlay = false;
   bool _showCompletedOverlay = false;
+  bool _bannerVisible = true;
   int _overlayVersion = 0;
 
   @override
@@ -111,11 +112,15 @@ class _RideContentState extends State<RideContent> {
                 ),
               ),
             ),
-            const Positioned(
+            Positioned(
               left: 0,
               right: 0,
               bottom: 16,
-              child: ActiveRideBanner(),
+              child: AnimatedOpacity(
+                opacity: _bannerVisible ? 1.0 : 0.0,
+                duration: const Duration(milliseconds: 400),
+                child: const ActiveRideBanner(),
+              ),
             ),
             RideUnlockedOverlay(visible: _showUnlockOverlay),
             RideCompletedOverlay(visible: _showCompletedOverlay),
@@ -128,14 +133,20 @@ class _RideContentState extends State<RideContent> {
     BuildContext context,
     Station station,
   ) async {
+    setState(() { _bannerVisible = false; });
+
     final bool? rideUnlocked = await Navigator.of(context).push<bool>(
       MaterialPageRoute<bool>(
         builder: (context) => StationDetailScreen(stationId: station.id),
       ),
     );
 
-    if (rideUnlocked == true && mounted) {
+    if (!mounted) return;
+
+    if (rideUnlocked == true) {
       await _showRideUnlockedOverlay();
+    } else {
+      setState(() { _bannerVisible = true; });
     }
   }
 
@@ -166,12 +177,18 @@ class _RideContentState extends State<RideContent> {
 
     await Future<void>.delayed(const Duration(milliseconds: 1500));
 
-    if (!mounted || currentVersion != _overlayVersion) {
-      return;
-    }
+    if (!mounted || currentVersion != _overlayVersion) return;
 
     setState(() {
       _showUnlockOverlay = false;
+    });
+
+    await Future<void>.delayed(const Duration(milliseconds: 600));
+
+    if (!mounted || currentVersion != _overlayVersion) return;
+
+    setState(() {
+      _bannerVisible = true;
     });
   }
 }
