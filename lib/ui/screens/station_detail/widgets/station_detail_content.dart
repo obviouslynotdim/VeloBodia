@@ -1,11 +1,23 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:velobodia/model/bike_slot/bike_slot.dart';
 import 'package:velobodia/ui/screens/booking/booking_screen.dart';
 import 'package:velobodia/ui/screens/station_detail/view_model/station_detail_view_model.dart';
 import 'package:velobodia/ui/screens/station_detail/widgets/station_detail_tile.dart';
 import 'package:velobodia/ui/states/ride_state.dart';
 import 'package:velobodia/ui/states/subscription_state.dart';
 import 'package:velobodia/ui/theme/theme.dart';
+
+String _bikeAsset(BikeSlot slot) {
+  final combined =
+      '${slot.bike?.name ?? ''} ${slot.bike?.imageUrl ?? ''}'.toLowerCase();
+  if (combined.contains('black')) return 'assets/images/black_bike.png';
+  if (combined.contains('blue')) return 'assets/images/blue_bike.png';
+  if (combined.contains('green')) return 'assets/images/green_bike.png';
+  if (combined.contains('red')) return 'assets/images/red_bike.png';
+  if (combined.contains('yellow')) return 'assets/images/yellow_bike.png';
+  return 'assets/images/bike.png';
+}
 
 class StationDetailContent extends StatelessWidget {
   const StationDetailContent({super.key});
@@ -170,6 +182,12 @@ class StationDetailContent extends StatelessWidget {
                     ),
                     child: Row(
                       children: <Widget>[
+                        Image.asset(
+                          _bikeAsset(viewModel.selectedSlot!),
+                          height: 52,
+                          fit: BoxFit.contain,
+                        ),
+                        const SizedBox(width: 12),
                         Expanded(
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,

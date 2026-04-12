@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:velobodia/model/bike_slot/bike_slot.dart';
 import 'package:velobodia/ui/theme/theme.dart';
 
+
 class BikeSlotGridTile extends StatelessWidget {
   const BikeSlotGridTile({
     super.key,
