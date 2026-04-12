@@ -42,7 +42,7 @@ class StationDetailContent extends StatelessWidget {
         return Center(
           child: Column(
             mainAxisSize: MainAxisSize.min,
-            children: <Widget>[
+            children: [
               Icon(Icons.error_outline, size: 48, color: AppColors.primary),
               const SizedBox(height: 12),
               Text(
@@ -72,7 +72,7 @@ class StationDetailContent extends StatelessWidget {
 
         return Column(
           crossAxisAlignment: CrossAxisAlignment.start,
-          children: <Widget>[
+          children: [
             // Back button
             Padding(
               padding: const EdgeInsets.fromLTRB(24, 16, 24, 0),
@@ -87,7 +87,7 @@ class StationDetailContent extends StatelessWidget {
                 padding: const EdgeInsets.fromLTRB(24, 20, 24, 24),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
-                  children: <Widget>[
+                  children: [
                     // Station ID label
                     Center(
                       child: Text(
@@ -118,13 +118,27 @@ class StationDetailContent extends StatelessWidget {
 
                     // Stat cards
                     Row(
-                      children: <Widget>[
+                      children: [
                         Expanded(
-                          child: _buildAvailableCard(viewModel.availableBikes),
+                          child: _buildStatCard(
+                            count: viewModel.availableBikes,
+                            label: 'Available bikes',
+                            backgroundColor:
+                                AppColors.primary.withValues(alpha: 0.10),
+                            borderColor:
+                                AppColors.primary.withValues(alpha: 0.35),
+                            dotColor: AppColors.primary,
+                          ),
                         ),
                         const SizedBox(width: 10),
                         Expanded(
-                          child: _buildTotalCard(viewModel.totalSlots),
+                          child: _buildStatCard(
+                            count: viewModel.totalSlots,
+                            label: 'Total bike slots',
+                            backgroundColor: Colors.white,
+                            borderColor: AppColors.greyLight,
+                            dotColor: AppColors.greyLight,
+                          ),
                         ),
                       ],
                     ),
@@ -181,7 +195,7 @@ class StationDetailContent extends StatelessWidget {
                       ),
                     ),
                     child: Row(
-                      children: <Widget>[
+                      children: [
                         Image.asset(
                           _bikeAsset(viewModel.selectedSlot!),
                           height: 52,
@@ -192,7 +206,7 @@ class StationDetailContent extends StatelessWidget {
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             mainAxisSize: MainAxisSize.min,
-                            children: <Widget>[
+                            children: [
                               Text(
                                 'Selected',
                                 style: TextStyle(
@@ -240,7 +254,7 @@ class StationDetailContent extends StatelessWidget {
                                         '/subscription',
                                         (route) => false,
                                       );
-                                    } else if (viewModel.station != null) {
+                                    } else {
                                       final bool? rideUnlocked =
                                           await Navigator.of(
                                             context,
@@ -299,22 +313,25 @@ class StationDetailContent extends StatelessWidget {
     }
   }
 
-  Widget _buildAvailableCard(int count) {
+  Widget _buildStatCard({
+    required int count,
+    required String label,
+    required Color backgroundColor,
+    required Color borderColor,
+    required Color dotColor,
+  }) {
     return Container(
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
-        color: AppColors.primary.withValues(alpha: 0.10),
+        color: backgroundColor,
         borderRadius: BorderRadius.circular(14),
-        border: Border.all(
-          color: AppColors.primary.withValues(alpha: 0.35),
-          width: 1.5,
-        ),
+        border: Border.all(color: borderColor, width: 1.5),
       ),
       child: Stack(
-        children: <Widget>[
+        children: [
           Column(
             crossAxisAlignment: CrossAxisAlignment.start,
-            children: <Widget>[
+            children: [
               Text(
                 '$count',
                 style: TextStyle(
@@ -326,7 +343,7 @@ class StationDetailContent extends StatelessWidget {
               ),
               const SizedBox(height: 4),
               Text(
-                'Available bikes',
+                label,
                 style: TextStyle(
                   fontSize: 12,
                   color: AppColors.textLight,
@@ -338,50 +355,7 @@ class StationDetailContent extends StatelessWidget {
           Positioned(
             top: 0,
             right: 0,
-            child: Icon(Icons.circle, color: AppColors.primary, size: 10),
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildTotalCard(int count) {
-    return Container(
-      padding: const EdgeInsets.all(14),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: AppColors.greyLight, width: 1.5),
-      ),
-      child: Stack(
-        children: <Widget>[
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: <Widget>[
-              Text(
-                '$count',
-                style: TextStyle(
-                  fontSize: 42,
-                  fontWeight: FontWeight.w800,
-                  color: AppColors.text,
-                  height: 1.0,
-                ),
-              ),
-              const SizedBox(height: 4),
-              Text(
-                'Total bike slots',
-                style: TextStyle(
-                  fontSize: 12,
-                  color: AppColors.textLight,
-                  fontWeight: FontWeight.w500,
-                ),
-              ),
-            ],
-          ),
-          Positioned(
-            top: 0,
-            right: 0,
-            child: Icon(Icons.circle, color: AppColors.greyLight, size: 10),
+            child: Icon(Icons.circle, color: dotColor, size: 10),
           ),
         ],
       ),
