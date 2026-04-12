@@ -4,8 +4,8 @@ import 'package:latlong2/latlong.dart' as ll;
 import 'package:provider/provider.dart';
 import 'package:velobodia/model/station/station.dart';
 import 'package:velobodia/ui/states/ride_state.dart';
-import 'package:velobodia/ui/widgets/current_location_button.dart';
-import 'package:velobodia/ui/widgets/ride_station_markers_widget.dart';
+import 'package:velobodia/ui/widgets/common/current_location_button.dart';
+import 'package:velobodia/ui/widgets/ride/ride_station_markers_widget.dart';
 
 class RideMapWidget extends StatefulWidget {
   const RideMapWidget({
@@ -37,8 +37,7 @@ class _RideMapWidgetState extends State<RideMapWidget> {
   @override
   void didUpdateWidget(covariant RideMapWidget oldWidget) {
     super.didUpdateWidget(oldWidget);
-    if (widget.focusTarget != null &&
-        widget.focusTick != oldWidget.focusTick) {
+    if (widget.focusTarget != null && widget.focusTick != oldWidget.focusTick) {
       _mapController.move(widget.focusTarget!, _focusZoom);
     }
   }
