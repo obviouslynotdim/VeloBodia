@@ -121,28 +121,31 @@ class BookingContent extends StatelessWidget {
                           width: 2,
                         ),
                         borderRadius: BorderRadius.circular(8),
-                        image:
-                            viewModel.selectedSlot!.bikeImage != null &&
-                                viewModel.selectedSlot!.bikeImage!.isNotEmpty
-                            ? DecorationImage(
-                                image: NetworkImage(
-                                  viewModel.selectedSlot!.bikeImage!,
-                                ),
-                                fit: BoxFit.cover,
-                              )
-                            : null,
                       ),
-                      child:
-                          viewModel.selectedSlot!.bikeImage == null ||
-                              viewModel.selectedSlot!.bikeImage!.isEmpty
-                          ? Center(
+                      clipBehavior: Clip.antiAlias,
+                      child: viewModel.selectedSlot!.bikeImage != null &&
+                              viewModel.selectedSlot!.bikeImage!.isNotEmpty
+                          ? Image.network(
+                              viewModel.selectedSlot!.bikeImage!,
+                              fit: BoxFit.cover,
+                              width: double.infinity,
+                              height: 250,
+                              errorBuilder: (context, error, stackTrace) =>
+                                  Center(
+                                    child: Icon(
+                                      Icons.pedal_bike,
+                                      color: AppColors.primary,
+                                      size: 100,
+                                    ),
+                                  ),
+                            )
+                          : Center(
                               child: Icon(
                                 Icons.pedal_bike,
                                 color: AppColors.primary,
                                 size: 100,
                               ),
-                            )
-                          : null,
+                            ),
                     ),
                     const SizedBox(height: 24),
 

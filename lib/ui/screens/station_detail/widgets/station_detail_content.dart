@@ -11,8 +11,8 @@ class StationDetailContent extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final StationDetailViewModel viewModel = context
-        .watch<StationDetailViewModel>();
+    final StationDetailViewModel viewModel =
+        context.watch<StationDetailViewModel>();
 
     return Scaffold(
       backgroundColor: Colors.white,
@@ -58,159 +58,80 @@ class StationDetailContent extends StatelessWidget {
         }
 
         return Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: <Widget>[
-            // Search bar
+            // Back button
             Padding(
-              padding: const EdgeInsets.fromLTRB(16, 12, 16, 16),
-              child: Row(
-                children: <Widget>[
-                  GestureDetector(
-                    onTap: () =>
-                        Navigator.of(context, rootNavigator: true).pop(),
-                    child: Icon(Icons.arrow_back, color: AppColors.text),
-                  ),
-                  const SizedBox(width: 12),
-                  Expanded(
-                    child: DecoratedBox(
-                      decoration: BoxDecoration(
-                        color: Colors.white,
-                        borderRadius: BorderRadius.circular(22),
-                        border: Border.all(color: AppColors.primary, width: 2),
-                        boxShadow: const <BoxShadow>[
-                          BoxShadow(
-                            color: Color(0x1A000000),
-                            blurRadius: 6,
-                            offset: Offset(0, 2),
-                          ),
-                        ],
-                      ),
-                      child: Row(
-                        children: <Widget>[
-                          Padding(
-                            padding: const EdgeInsets.only(left: 12),
-                            child: Icon(
-                              Icons.search,
-                              color: AppColors.textLight,
-                              size: 20,
-                            ),
-                          ),
-                          const SizedBox(width: 8),
-                          Expanded(
-                            child: Padding(
-                              padding: const EdgeInsets.symmetric(vertical: 12),
-                              child: Text(
-                                station.name,
-                                style: TextStyle(
-                                  color: AppColors.text,
-                                  fontSize: 14,
-                                ),
-                                overflow: TextOverflow.ellipsis,
-                              ),
-                            ),
-                          ),
-                          const SizedBox(width: 12),
-                        ],
-                      ),
-                    ),
-                  ),
-                ],
+              padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
+              child: GestureDetector(
+                onTap: () => Navigator.of(context, rootNavigator: true).pop(),
+                child: Icon(Icons.arrow_back, color: AppColors.text),
               ),
             ),
 
             Expanded(
               child: SingleChildScrollView(
-                padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+                padding: const EdgeInsets.fromLTRB(16, 16, 16, 16),
                 child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.center,
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: <Widget>[
+                    // Station ID label
                     Text(
                       station.id.toUpperCase(),
                       style: TextStyle(
-                        fontSize: 18,
+                        fontSize: 12,
                         color: AppColors.textLight,
                         fontWeight: FontWeight.w600,
                         letterSpacing: 1.2,
                       ),
                     ),
-                    const SizedBox(height: 8),
+                    const SizedBox(height: 6),
+
+                    // Station name
                     Text(
                       station.name,
-                      textAlign: TextAlign.center,
                       style: TextStyle(
-                        fontSize: 24,
-                        fontWeight: FontWeight.w700,
+                        fontSize: 26,
+                        fontWeight: FontWeight.w800,
                         color: AppColors.text,
                       ),
                     ),
-                    const SizedBox(height: 24),
+                    const SizedBox(height: 16),
 
+                    // Stat pills
                     Row(
                       children: <Widget>[
-                        StatsCard(
-                          number: viewModel.availableBikes,
-                          label: 'Available bikes',
-                          isHighlighted: true,
-                        ),
-                        const SizedBox(width: 12),
-                        StatsCard(
-                          number: viewModel.totalSlots,
-                          label: 'Total bike slots',
-                          isHighlighted: false,
-                        ),
+                        _buildAvailablePill(viewModel.availableBikes),
+                        const SizedBox(width: 8),
+                        _buildTotalPill(viewModel.totalSlots),
                       ],
                     ),
                     const SizedBox(height: 28),
 
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      crossAxisAlignment: CrossAxisAlignment.center,
-                      children: <Widget>[
-                        Text(
-                          'BIKE SLOTS',
-                          style: TextStyle(
-                            fontSize: 14,
-                            fontWeight: FontWeight.w700,
-                            color: AppColors.text,
-                            letterSpacing: 0.5,
-                          ),
-                        ),
-                        Container(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 12,
-                            vertical: 6,
-                          ),
-                          decoration: BoxDecoration(
-                            color: AppColors.greyLight.withValues(alpha: 0.3),
-                            borderRadius: BorderRadius.circular(12),
-                            border: Border.all(
-                              color: AppColors.greyLight,
-                              width: 1.5,
-                            ),
-                          ),
-                          child: Text(
-                            '${viewModel.totalSlots - viewModel.availableBikes} Empty',
-                            style: TextStyle(
-                              fontSize: 12,
-                              fontWeight: FontWeight.w600,
-                              color: AppColors.textLight,
-                            ),
-                          ),
-                        ),
-                      ],
+                    // Section label
+                    Text(
+                      'BIKE SLOTS',
+                      style: TextStyle(
+                        fontSize: 13,
+                        fontWeight: FontWeight.w700,
+                        color: AppColors.text,
+                        letterSpacing: 0.8,
+                      ),
                     ),
-                    const SizedBox(height: 20),
+                    const SizedBox(height: 8),
 
-                    BikeSlotGrid(
+                    // Slot list
+                    BikeSlotList(
                       slots: viewModel.slots,
-                      selectedSlotId: viewModel.selectedSlotId,
                       onSlotTap: (slotId) => viewModel.selectSlot(slotId),
                     ),
-                    const SizedBox(height: 20),
+                    const SizedBox(height: 16),
                   ],
                 ),
               ),
             ),
 
+            // Bottom booking panel
             if (viewModel.selectedSlot != null)
               Builder(
                 builder: (context) {
@@ -340,5 +261,55 @@ class StationDetailContent extends StatelessWidget {
           ],
         );
     }
+  }
+
+  Widget _buildAvailablePill(int count) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+      decoration: BoxDecoration(
+        color: Colors.green.withValues(alpha: 0.12),
+        borderRadius: BorderRadius.circular(20),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: <Widget>[
+          Icon(Icons.circle, color: Colors.green, size: 8),
+          const SizedBox(width: 6),
+          Text(
+            '$count available',
+            style: const TextStyle(
+              fontSize: 13,
+              fontWeight: FontWeight.w600,
+              color: Colors.green,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildTotalPill(int count) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(20),
+        border: Border.all(color: AppColors.greyLight, width: 1.5),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: <Widget>[
+          Icon(Icons.circle_outlined, color: AppColors.textLight, size: 8),
+          const SizedBox(width: 6),
+          Text(
+            '$count Total Slots',
+            style: TextStyle(
+              fontSize: 13,
+              fontWeight: FontWeight.w600,
+              color: AppColors.textLight,
+            ),
+          ),
+        ],
+      ),
+    );
   }
 }
