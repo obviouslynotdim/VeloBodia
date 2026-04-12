@@ -3,6 +3,9 @@ import 'package:provider/provider.dart';
 import 'package:velobodia/model/station/station.dart';
 import 'package:velobodia/ui/screens/ride/view_model/ride_view_model.dart';
 import 'package:velobodia/ui/screens/station_detail/station_detail_screen.dart';
+import 'package:velobodia/ui/states/ride_state.dart';
+import 'package:velobodia/ui/widgets/active_ride_banner.dart';
+import 'package:velobodia/ui/widgets/ride_completed_overlay.dart';
 import 'package:velobodia/ui/widgets/ride_map_widget.dart';
 import 'package:velobodia/ui/widgets/ride_unlocked_overlay.dart';
 import 'package:velobodia/ui/theme/theme.dart';
@@ -16,11 +19,21 @@ class RideContent extends StatefulWidget {
 
 class _RideContentState extends State<RideContent> {
   bool _showUnlockOverlay = false;
+  bool _showCompletedOverlay = false;
   int _overlayVersion = 0;
 
   @override
   Widget build(BuildContext context) {
     final RideViewModel viewModel = context.watch<RideViewModel>();
+    final RideState rideState = context.watch<RideState>();
+
+    if (rideState.rideJustCompleted) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (!mounted) return;
+        rideState.clearCompletion();
+        _showRideCompletedOverlay();
+      });
+    }
 
     return Scaffold(body: _buildBody(context, viewModel));
   }
@@ -98,7 +111,14 @@ class _RideContentState extends State<RideContent> {
                 ),
               ),
             ),
+            const Positioned(
+              left: 0,
+              right: 0,
+              bottom: 16,
+              child: ActiveRideBanner(),
+            ),
             RideUnlockedOverlay(visible: _showUnlockOverlay),
+            RideCompletedOverlay(visible: _showCompletedOverlay),
           ],
         );
     }
@@ -117,6 +137,23 @@ class _RideContentState extends State<RideContent> {
     if (rideUnlocked == true && mounted) {
       await _showRideUnlockedOverlay();
     }
+  }
+
+  Future<void> _showRideCompletedOverlay() async {
+    _overlayVersion++;
+    final int currentVersion = _overlayVersion;
+
+    setState(() {
+      _showCompletedOverlay = true;
+    });
+
+    await Future<void>.delayed(const Duration(milliseconds: 1500));
+
+    if (!mounted || currentVersion != _overlayVersion) return;
+
+    setState(() {
+      _showCompletedOverlay = false;
+    });
   }
 
   Future<void> _showRideUnlockedOverlay() async {

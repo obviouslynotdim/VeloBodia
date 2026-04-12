@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_map/flutter_map.dart' as fm;
 import 'package:latlong2/latlong.dart' as ll;
+import 'package:provider/provider.dart';
 import 'package:velobodia/model/station/station.dart';
+import 'package:velobodia/ui/states/ride_state.dart';
 import 'package:velobodia/ui/widgets/current_location_button.dart';
 import 'package:velobodia/ui/widgets/ride_station_markers_widget.dart';
 
@@ -72,9 +74,11 @@ class _RideMapWidgetState extends State<RideMapWidget> {
             ),
           ],
         ),
-        Positioned(
+        AnimatedPositioned(
+          duration: const Duration(milliseconds: 220),
+          curve: Curves.easeOut,
           right: 16,
-          bottom: 16,
+          bottom: context.watch<RideState>().hasActiveRide ? 140 : 16,
           child: SafeArea(
             child: CurrentLocationButton(
               onPressed: () {

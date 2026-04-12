@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:velobodia/model/bike/bike.dart';
 import 'package:velobodia/ui/screens/booking/view_model/booking_view_model.dart';
 import 'package:velobodia/ui/screens/booking/widgets/booking_detail_tile.dart';
+import 'package:velobodia/ui/states/ride_state.dart';
 import 'package:velobodia/ui/theme/theme.dart';
 import 'package:velobodia/ui/utils/animation_utils.dart';
 
@@ -204,6 +206,25 @@ class BookingContent extends StatelessWidget {
               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
               child: SwipeToRideControl(
                 onSwipeComplete: () {
+                  final slot = viewModel.selectedSlot;
+                  final subscription = viewModel.activeSubscription;
+                  final bike = viewModel.bikeDetails ??
+                      (slot?.bikeId != null
+                          ? Bike(
+                              id: slot!.bikeId!,
+                              name: slot.bikeName ?? 'Bike',
+                              imageUrl: slot.bikeImage ?? '',
+                            )
+                          : null);
+                  if (bike != null && subscription != null) {
+                    context.read<RideState>().startRide(
+                      ActiveRide(
+                        bike: bike,
+                        subscription: subscription,
+                        startTime: DateTime.now(),
+                      ),
+                    );
+                  }
                   viewModel.confirmRide();
                   Navigator.of(context).pop(true);
                 },
