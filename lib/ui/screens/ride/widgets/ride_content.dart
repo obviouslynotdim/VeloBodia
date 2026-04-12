@@ -70,13 +70,16 @@ class RideContent extends StatelessWidget {
                           child: _SearchBar(
                             query: viewModel.searchQuery,
                             onChanged: viewModel.updateSearchQuery,
+                            attachedBelow: viewModel.searchQuery
+                                .trim()
+                                .isNotEmpty,
                           ),
                         ),
                       ],
                     ),
                     if (viewModel.searchQuery.trim().isNotEmpty)
                       Padding(
-                        padding: const EdgeInsets.only(top: 8, left: 8, right: 0),
+                        padding: const EdgeInsets.only(left: 8),
                         child: _SearchResultsList(
                           stations: viewModel.filteredStations,
                           onStationTap: viewModel.focusOnStation,
@@ -104,10 +107,15 @@ class RideContent extends StatelessWidget {
 }
 
 class _SearchBar extends StatefulWidget {
-  const _SearchBar({required this.query, required this.onChanged});
+  const _SearchBar({
+    required this.query,
+    required this.onChanged,
+    this.attachedBelow = false,
+  });
 
   final String query;
   final ValueChanged<String> onChanged;
+  final bool attachedBelow;
 
   @override
   State<_SearchBar> createState() => _SearchBarState();
@@ -153,10 +161,13 @@ class _SearchBarState extends State<_SearchBar> {
 
   @override
   Widget build(BuildContext context) {
+    final BorderRadius borderRadius = widget.attachedBelow
+        ? const BorderRadius.vertical(top: Radius.circular(22))
+        : BorderRadius.circular(22);
     return DecoratedBox(
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(22),
+        borderRadius: borderRadius,
         border: Border.all(color: AppColors.primary),
         boxShadow: const <BoxShadow>[
           BoxShadow(
@@ -203,7 +214,9 @@ class _SearchResultsList extends StatelessWidget {
       child: DecoratedBox(
         decoration: BoxDecoration(
           color: Colors.white,
-          borderRadius: BorderRadius.circular(16),
+          borderRadius: const BorderRadius.vertical(
+            bottom: Radius.circular(16),
+          ),
           border: Border.all(color: AppColors.greyLight),
           boxShadow: const <BoxShadow>[
             BoxShadow(
