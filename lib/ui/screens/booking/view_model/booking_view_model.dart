@@ -97,10 +97,5 @@ class BookingViewModel extends ChangeNotifier {
   void confirmRide() {
     status = BookingStatus.loading;
     notifyListeners();
-
-    Future.delayed(const Duration(milliseconds: 500), () {
-      status = BookingStatus.success;
-      notifyListeners();
-    });
   }
 }

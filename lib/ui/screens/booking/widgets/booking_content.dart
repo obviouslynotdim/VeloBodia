@@ -205,7 +205,7 @@ class BookingContent extends StatelessWidget {
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
               child: SwipeToRideControl(
-                onSwipeComplete: () {
+                onSwipeComplete: () async {
                   final slot = viewModel.selectedSlot;
                   final subscription = viewModel.activeSubscription;
                   final bike = viewModel.bikeDetails ??
@@ -226,7 +226,8 @@ class BookingContent extends StatelessWidget {
                     );
                   }
                   viewModel.confirmRide();
-                  Navigator.of(context).pop(true);
+                  await Future.delayed(const Duration(milliseconds: 1200));
+                  if (context.mounted) Navigator.of(context).pop(true);
                 },
               ),
             ),
