@@ -124,7 +124,7 @@ class _CurrentPlanStrip extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
       color: AppColors.primary,
       child: const Text(
-        'Current Plan',
+        'Current Active Plan',
         style: TextStyle(
           color: Colors.white,
           fontSize: 13,
