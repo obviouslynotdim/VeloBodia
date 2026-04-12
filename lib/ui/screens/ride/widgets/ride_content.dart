@@ -4,10 +4,19 @@ import 'package:velobodia/model/station/station.dart';
 import 'package:velobodia/ui/screens/ride/view_model/ride_view_model.dart';
 import 'package:velobodia/ui/screens/station_detail/station_detail_screen.dart';
 import 'package:velobodia/ui/widgets/ride_map_widget.dart';
+import 'package:velobodia/ui/widgets/ride_unlocked_overlay.dart';
 import 'package:velobodia/ui/theme/theme.dart';
 
-class RideContent extends StatelessWidget {
+class RideContent extends StatefulWidget {
   const RideContent({super.key});
+
+  @override
+  State<RideContent> createState() => _RideContentState();
+}
+
+class _RideContentState extends State<RideContent> {
+  bool _showUnlockOverlay = false;
+  int _overlayVersion = 0;
 
   @override
   Widget build(BuildContext context) {
@@ -89,20 +98,44 @@ class RideContent extends StatelessWidget {
                 ),
               ),
             ),
+            RideUnlockedOverlay(visible: _showUnlockOverlay),
           ],
         );
     }
   }
 
-  void _navigateToStationDetail(
+  Future<void> _navigateToStationDetail(
     BuildContext context,
     Station station,
-  ) {
-    Navigator.of(context).push(
-      MaterialPageRoute<void>(
+  ) async {
+    final bool? rideUnlocked = await Navigator.of(context).push<bool>(
+      MaterialPageRoute<bool>(
         builder: (context) => StationDetailScreen(stationId: station.id),
       ),
     );
+
+    if (rideUnlocked == true && mounted) {
+      await _showRideUnlockedOverlay();
+    }
+  }
+
+  Future<void> _showRideUnlockedOverlay() async {
+    _overlayVersion++;
+    final int currentVersion = _overlayVersion;
+
+    setState(() {
+      _showUnlockOverlay = true;
+    });
+
+    await Future<void>.delayed(const Duration(milliseconds: 1500));
+
+    if (!mounted || currentVersion != _overlayVersion) {
+      return;
+    }
+
+    setState(() {
+      _showUnlockOverlay = false;
+    });
   }
 }
 
@@ -244,10 +277,7 @@ class _SearchResultsList extends StatelessWidget {
                   final Station station = stations[index];
                   return ListTile(
                     onTap: () => onStationTap(station),
-                    leading: Icon(
-                      Icons.pedal_bike,
-                      color: AppColors.primary,
-                    ),
+                    leading: Icon(Icons.pedal_bike, color: AppColors.primary),
                     title: Text(
                       station.name,
                       style: TextStyle(

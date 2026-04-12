@@ -214,8 +214,9 @@ class StationDetailContent extends StatelessWidget {
             if (viewModel.selectedSlot != null)
               Builder(
                 builder: (context) {
-                  final hasSubscription =
-                      context.watch<SubscriptionState>().hasActive;
+                  final hasSubscription = context
+                      .watch<SubscriptionState>()
+                      .hasActive;
                   final slotHasBike = !viewModel.selectedSlot!.isAvailable;
 
                   return Container(
@@ -273,7 +274,7 @@ class StationDetailContent extends StatelessWidget {
                           width: 110,
                           child: ElevatedButton(
                             onPressed: slotHasBike
-                                ? () {
+                                ? () async {
                                     if (!hasSubscription) {
                                       Navigator.of(
                                         context,
@@ -283,15 +284,26 @@ class StationDetailContent extends StatelessWidget {
                                         (route) => false,
                                       );
                                     } else if (viewModel.station != null) {
-                                      Navigator.of(context).push(
-                                        MaterialPageRoute<void>(
-                                          builder: (context) => BookingScreen(
-                                            stationId: viewModel.station!.id,
-                                            slotId:
-                                                viewModel.selectedSlot!.id,
-                                          ),
-                                        ),
-                                      );
+                                      final bool? rideUnlocked =
+                                          await Navigator.of(
+                                            context,
+                                          ).push<bool>(
+                                            MaterialPageRoute<bool>(
+                                              builder: (context) =>
+                                                  BookingScreen(
+                                                    stationId:
+                                                        viewModel.station!.id,
+                                                    slotId: viewModel
+                                                        .selectedSlot!
+                                                        .id,
+                                                  ),
+                                            ),
+                                          );
+
+                                      if (rideUnlocked == true &&
+                                          context.mounted) {
+                                        Navigator.of(context).pop(true);
+                                      }
                                     }
                                   }
                                 : null,
@@ -300,8 +312,8 @@ class StationDetailContent extends StatelessWidget {
                                   ? AppColors.textLight
                                   : AppColors.primary,
                               foregroundColor: Colors.white,
-                              disabledBackgroundColor:
-                                  AppColors.primary.withValues(alpha: 0.4),
+                              disabledBackgroundColor: AppColors.primary
+                                  .withValues(alpha: 0.4),
                               disabledForegroundColor: Colors.white,
                               elevation: 0,
                               shape: RoundedRectangleBorder(

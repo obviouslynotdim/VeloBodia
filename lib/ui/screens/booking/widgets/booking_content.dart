@@ -202,9 +202,7 @@ class BookingContent extends StatelessWidget {
               child: SwipeToRideControl(
                 onSwipeComplete: () {
                   viewModel.confirmRide();
-                  // Pop twice: once for BookingScreen, once for StationDetailScreen
-                  Navigator.of(context).pop();
-                  Navigator.of(context).pop();
+                  Navigator.of(context).pop(true);
                 },
               ),
             ),
