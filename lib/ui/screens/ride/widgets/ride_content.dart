@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:velobodia/model/station/station.dart';
 import 'package:velobodia/ui/screens/ride/view_model/ride_view_model.dart';
+import 'package:velobodia/ui/screens/ride/widgets/ride_status_view.dart';
 import 'package:velobodia/ui/screens/station_detail/station_detail_screen.dart';
 import 'package:velobodia/ui/states/ride_state.dart';
 import 'package:velobodia/ui/widgets/ride/active_ride_banner.dart';
@@ -10,6 +11,8 @@ import 'package:velobodia/ui/widgets/ride/ride_map_widget.dart';
 import 'package:velobodia/ui/widgets/ride/ride_unlocked_overlay.dart';
 import 'package:velobodia/ui/theme/theme.dart';
 
+// main content of ride screen, includes map, search bar, and overlays
+// this is where i handle the logic for showing/hiding the unlock and completed overlays, as well as the search bar and results list
 class RideContent extends StatefulWidget {
   const RideContent({super.key});
 
@@ -25,6 +28,7 @@ class _RideContentState extends State<RideContent> {
 
   @override
   Widget build(BuildContext context) {
+    // i listen to ride state to show completed overlay when a ride is completed
     final RideViewModel viewModel = context.watch<RideViewModel>();
     final RideState rideState = context.watch<RideState>();
 
@@ -42,30 +46,14 @@ class _RideContentState extends State<RideContent> {
   Widget _buildBody(BuildContext context, RideViewModel viewModel) {
     switch (viewModel.status) {
       case RideStatus.loading:
-        return const Center(child: CircularProgressIndicator());
+        return const RideStatusView.loading();
       case RideStatus.error:
-        return Center(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: <Widget>[
-              const Icon(
-                Icons.error_outline,
-                size: 48,
-                color: Colors.redAccent,
-              ),
-              const SizedBox(height: 12),
-              Text(
-                viewModel.errorMessage ?? 'Something went wrong.',
-                textAlign: TextAlign.center,
-              ),
-              const SizedBox(height: 20),
-              ElevatedButton(
-                onPressed: viewModel.retry,
-                child: const Text('Retry'),
-              ),
-            ],
-          ),
+        return RideStatusView.error(
+          errorMessage: viewModel.errorMessage,
+          onRetry: viewModel.retry,
         );
+
+      // if data loaded successfully, show the map and search UI
       case RideStatus.success:
         return Stack(
           children: <Widget>[
@@ -129,11 +117,14 @@ class _RideContentState extends State<RideContent> {
     }
   }
 
+  // nagigate to station detail, and show unlock overlay if ride was unlocked
   Future<void> _navigateToStationDetail(
     BuildContext context,
     Station station,
   ) async {
-    setState(() { _bannerVisible = false; });
+    setState(() {
+      _bannerVisible = false;
+    });
 
     final bool? rideUnlocked = await Navigator.of(context).push<bool>(
       MaterialPageRoute<bool>(
@@ -146,7 +137,9 @@ class _RideContentState extends State<RideContent> {
     if (rideUnlocked == true) {
       await _showRideUnlockedOverlay();
     } else {
-      setState(() { _bannerVisible = true; });
+      setState(() {
+        _bannerVisible = true;
+      });
     }
   }
 
@@ -193,6 +186,7 @@ class _RideContentState extends State<RideContent> {
   }
 }
 
+// search bar widget
 class _SearchBar extends StatefulWidget {
   const _SearchBar({
     required this.query,
@@ -285,6 +279,7 @@ class _SearchBarState extends State<_SearchBar> {
   }
 }
 
+// search result list
 class _SearchResultsList extends StatelessWidget {
   const _SearchResultsList({
     required this.stations,

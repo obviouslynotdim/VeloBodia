@@ -18,15 +18,20 @@ class StationRepositoryFirebase implements StationRepository {
 
   @override
   Future<List<Station>> fetchStations() async {
+    // fetch stations JSON from Firebase
     final response = await http.get(_stationsUri);
 
     if (response.statusCode == 200) {
       Map<String, dynamic> stationsJson = json.decode(response.body);
+      // fetch bike slots separately
       final bikeSlots = await _fetchBikeSlots();
 
+      // parse each station using DTO
       List<Station> result = [];
       for (final entry in stationsJson.entries) {
         final station = StationDto.fromJson(entry.key, entry.value);
+
+        // attach slots to station
         final stationSlots = bikeSlots
             .where((slot) => slot.id.startsWith('${entry.key}_'))
             .toList();

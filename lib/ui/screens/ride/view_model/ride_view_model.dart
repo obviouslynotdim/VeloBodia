@@ -5,15 +5,16 @@ import 'package:velobodia/model/station/station.dart';
 
 enum RideStatus { loading, success, error }
 
+// this one i handle the state for the ride screen, including fetching station data, handling search query, and managing map focus
 class RideViewModel extends ChangeNotifier {
   RideViewModel({required this.stationRepository}) {
-    _init();
+    _init(); // fetch immediately on creation
   }
 
   final StationRepository stationRepository;
 
   String _searchQuery = '';
-  LatLng? _focusTarget;
+  LatLng? _focusTarget; 
   int _focusTick = 0;
   RideStatus status = RideStatus.loading;
   String? errorMessage;
@@ -25,6 +26,7 @@ class RideViewModel extends ChangeNotifier {
 
   LatLng get phnomPenhCenter => const LatLng(11.5564, 104.9282);
 
+ // filter stations based on search query
   List<Station> get filteredStations {
     final String q = _searchQuery.trim().toLowerCase();
     if (q.isEmpty) {
