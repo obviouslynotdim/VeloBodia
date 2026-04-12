@@ -5,5 +5,7 @@ abstract class SubscriptionRepository {
 
   Future<void> saveActiveSubscriptionId(String subscriptionId);
 
+  Future<void> clearActiveSubscriptionId();
+
   Future<List<Subscription>> fetchSubscriptions();
 }

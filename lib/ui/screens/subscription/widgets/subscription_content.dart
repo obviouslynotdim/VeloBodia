@@ -97,18 +97,34 @@ class SubscriptionContent extends StatelessWidget {
                 );
               }),
               const SizedBox(height: 18),
-              Align(
-                alignment: Alignment.centerRight,
-                child: _NextButton(
-                  onPressed: viewModel.selectedSubscription == null
-                      ? null
-                      : () {
-                          Navigator.of(context).pushNamed(
-                            SubscriptionRoutes.payment,
-                            arguments: viewModel.selectedSubscription,
-                          );
-                        },
-                ),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: <Widget>[
+                  if (subscriptionState.hasActive)
+                    TextButton(
+                      onPressed: () =>
+                          subscriptionState.clear(),
+                      child: const Text(
+                        'Cancel Subscription',
+                        style: TextStyle(
+                          color: Colors.redAccent,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                    )
+                  else
+                    const SizedBox.shrink(),
+                  _NextButton(
+                    onPressed: viewModel.selectedSubscription == null
+                        ? null
+                        : () {
+                            Navigator.of(context).pushNamed(
+                              SubscriptionRoutes.payment,
+                              arguments: viewModel.selectedSubscription,
+                            );
+                          },
+                  ),
+                ],
               ),
             ],
           ),

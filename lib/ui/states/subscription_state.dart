@@ -40,8 +40,9 @@ class SubscriptionState extends ChangeNotifier {
     clear();
   }
 
-  void clear() {
+  Future<void> clear() async {
     if (_active == null) return;
+    await repository.clearActiveSubscriptionId();
     _active = null;
     notifyListeners();
   }

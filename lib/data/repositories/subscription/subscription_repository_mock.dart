@@ -20,6 +20,13 @@ class SubscriptionRepositoryMock implements SubscriptionRepository {
   }
 
   @override
+  Future<void> clearActiveSubscriptionId() async {
+    return Future.delayed(const Duration(milliseconds: 300), () {
+      _activeSubscriptionId = null;
+    });
+  }
+
+  @override
   Future<List<Subscription>> fetchSubscriptions() async {
     return Future.delayed(
       const Duration(milliseconds: 300),

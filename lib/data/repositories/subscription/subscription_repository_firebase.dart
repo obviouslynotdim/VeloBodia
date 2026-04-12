@@ -35,6 +35,15 @@ class SubscriptionRepositoryFirebase implements SubscriptionRepository {
   }
 
   @override
+  Future<void> clearActiveSubscriptionId() async {
+    final response = await http.delete(_activeSubscriptionUri);
+
+    if (response.statusCode != 200) {
+      throw Exception('Failed to clear active subscription');
+    }
+  }
+
+  @override
   Future<List<Subscription>> fetchSubscriptions() async {
     final response = await http.get(_subscriptionsUri);
 
