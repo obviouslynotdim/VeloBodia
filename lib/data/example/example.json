@@ -2275,19 +2275,22 @@
       "label": "Day Pass",
       "description": "Unlimited 30 minutes rides\nValid for 24 hours",
       "price": 3,
-      "durationInDays": 1
+      "durationInDays": 1,
+      "rideDurationInMinutes": 30
     },
     "monthly_pass": {
       "label": "Monthly Pass - Best Deal",
       "description": "Unlimited 45 minutes rides\nValid for 1 month",
       "price": 25,
-      "durationInDays": 30
+      "durationInDays": 30,
+      "rideDurationInMinutes": 45
     },
     "annual_pass": {
       "label": "Annual Pass",
       "description": "Unlimited 45 minutes rides\nValid for 1 year",
       "price": 50,
-      "durationInDays": 365
+      "durationInDays": 365,
+      "rideDurationInMinutes": 45
     }
   }
 }

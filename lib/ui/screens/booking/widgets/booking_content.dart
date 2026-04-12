@@ -172,7 +172,7 @@ class BookingContent extends StatelessWidget {
 
                     BookingDetailCard(
                       slot: viewModel.selectedSlot!,
-                      duration: '10 min',
+                      duration: viewModel.rideDurationLabel,
                       onChangeTap: () {
                         Navigator.of(context).pop();
                       },
