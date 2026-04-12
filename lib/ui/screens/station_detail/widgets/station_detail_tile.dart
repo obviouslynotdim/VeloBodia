@@ -31,12 +31,7 @@ class BikeSlotGridTile extends StatelessWidget {
           borderRadius: BorderRadius.circular(12),
           border: isSelected
               ? Border.all(color: AppColors.primary, width: 2)
-              : Border.all(
-                  color: hasBike
-                      ? AppColors.primary.withValues(alpha: 0.25)
-                      : AppColors.greyLight,
-                  width: 1.5,
-                ),
+              : Border.all(color: AppColors.greyLight, width: 1.5),
         ),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,

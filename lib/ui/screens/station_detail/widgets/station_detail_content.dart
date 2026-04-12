@@ -77,24 +77,29 @@ class StationDetailContent extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: <Widget>[
                     // Station ID label
-                    Text(
-                      station.id.toUpperCase(),
-                      style: TextStyle(
-                        fontSize: 12,
-                        color: AppColors.textLight,
-                        fontWeight: FontWeight.w600,
-                        letterSpacing: 1.2,
+                    Center(
+                      child: Text(
+                        station.id.toUpperCase(),
+                        style: TextStyle(
+                          fontSize: 12,
+                          color: AppColors.textLight,
+                          fontWeight: FontWeight.w600,
+                          letterSpacing: 1.2,
+                        ),
                       ),
                     ),
                     const SizedBox(height: 6),
 
                     // Station name
-                    Text(
-                      station.name,
-                      style: TextStyle(
-                        fontSize: 26,
-                        fontWeight: FontWeight.w800,
-                        color: AppColors.text,
+                    Center(
+                      child: Text(
+                        station.name,
+                        textAlign: TextAlign.center,
+                        style: TextStyle(
+                          fontSize: 26,
+                          fontWeight: FontWeight.w800,
+                          color: AppColors.text,
+                        ),
                       ),
                     ),
                     const SizedBox(height: 16),
@@ -113,53 +118,15 @@ class StationDetailContent extends StatelessWidget {
                     ),
                     const SizedBox(height: 24),
 
-                    // Bike slots header + legend
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: <Widget>[
-                        Text(
-                          'BIKE SLOTS',
-                          style: TextStyle(
-                            fontSize: 13,
-                            fontWeight: FontWeight.w700,
-                            color: AppColors.text,
-                            letterSpacing: 0.8,
-                          ),
-                        ),
-                        Row(
-                          children: <Widget>[
-                            Icon(
-                              Icons.circle,
-                              color: AppColors.primary,
-                              size: 8,
-                            ),
-                            const SizedBox(width: 4),
-                            Text(
-                              'Available',
-                              style: TextStyle(
-                                fontSize: 11,
-                                color: AppColors.textLight,
-                                fontWeight: FontWeight.w500,
-                              ),
-                            ),
-                            const SizedBox(width: 10),
-                            Icon(
-                              Icons.circle,
-                              color: AppColors.greyLight,
-                              size: 8,
-                            ),
-                            const SizedBox(width: 4),
-                            Text(
-                              'Empty',
-                              style: TextStyle(
-                                fontSize: 11,
-                                color: AppColors.textLight,
-                                fontWeight: FontWeight.w500,
-                              ),
-                            ),
-                          ],
-                        ),
-                      ],
+                    // Bike slots header
+                    Text(
+                      'BIKE SLOTS',
+                      style: TextStyle(
+                        fontSize: 13,
+                        fontWeight: FontWeight.w700,
+                        color: AppColors.text,
+                        letterSpacing: 0.8,
+                      ),
                     ),
                     const SizedBox(height: 12),
 
