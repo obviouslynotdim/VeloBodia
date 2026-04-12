@@ -28,7 +28,18 @@ class StationDetailViewModel extends ChangeNotifier {
 
   int get availableBikes => station?.availableSlots ?? 0;
   int get totalSlots => station?.totalSlots ?? 0;
-  List<BikeSlot> get slots => station?.slots ?? <BikeSlot>[];
+  List<BikeSlot> get slots {
+    final list = (station?.slots ?? <BikeSlot>[])
+        .where((slot) => !slot.isAvailable)
+        .toList();
+    list.sort((a, b) {
+      final aNum = int.tryParse(a.slotNumber);
+      final bNum = int.tryParse(b.slotNumber);
+      if (aNum != null && bNum != null) return aNum.compareTo(bNum);
+      return a.slotNumber.compareTo(b.slotNumber);
+    });
+    return list;
+  }
 
   BikeSlot? get selectedSlot {
     if (selectedSlotId == null) return null;
