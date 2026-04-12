@@ -45,11 +45,23 @@ class _PaymentScreenState extends State<PaymentScreen> {
     if (_isProcessing) return;
     setState(() => _isProcessing = true);
 
-    await Future<void>.delayed(const Duration(milliseconds: 600));
+    final subscriptionState = context.read<SubscriptionState>();
 
-    if (!mounted) return;
-    context.read<SubscriptionState>().setActive(widget.subscription);
-    Navigator.of(context).pop();
+    try {
+      await Future<void>.delayed(const Duration(milliseconds: 600));
+
+      if (!mounted) return;
+      await subscriptionState.setActive(widget.subscription);
+
+      if (!mounted) return;
+      Navigator.of(context).pop();
+    } catch (e) {
+      if (!mounted) return;
+      setState(() => _isProcessing = false);
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('Payment failed: $e')),
+      );
+    }
   }
 
   @override

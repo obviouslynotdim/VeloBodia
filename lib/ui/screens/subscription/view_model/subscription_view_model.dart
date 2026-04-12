@@ -1,15 +1,20 @@
 import 'package:flutter/foundation.dart';
 import 'package:velobodia/data/repositories/subscription/subscription_repository.dart';
 import 'package:velobodia/model/subscription/subscription.dart';
+import 'package:velobodia/ui/states/subscription_state.dart';
 
 enum SubscriptionStatus { loading, success, error }
 
 class SubscriptionViewModel extends ChangeNotifier {
-  SubscriptionViewModel({required this.subscriptionRepository}) {
+  SubscriptionViewModel({
+    required this.subscriptionRepository,
+    required this.subscriptionState,
+  }) {
     _init();
   }
 
   final SubscriptionRepository subscriptionRepository;
+  final SubscriptionState subscriptionState;
 
   SubscriptionStatus status = SubscriptionStatus.loading;
   String? errorMessage;
@@ -31,6 +36,14 @@ class SubscriptionViewModel extends ChangeNotifier {
 
     try {
       subscriptions = await subscriptionRepository.fetchSubscriptions();
+
+      try {
+        await subscriptionState.loadActive(subscriptions);
+      } catch (_) {
+        // Keep subscriptions usable even if active-plan hydration fails.
+      }
+
+      selectedSubscriptionId = subscriptionState.active?.id;
       status = SubscriptionStatus.success;
     } catch (e) {
       errorMessage = e.toString().replaceFirst('Exception: ', '');

@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:velobodia/model/bike_slot/bike_slot.dart';
 import 'package:velobodia/model/subscription/subscription.dart';
 import 'package:velobodia/ui/theme/theme.dart';
-import 'package:velobodia/ui/utils/animation_utils.dart';
 
 /// Card displaying selected bike slot and rental details
 class BookingDetailCard extends StatelessWidget {

@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:velobodia/ui/screens/booking/booking_screen.dart';
-import 'package:velobodia/ui/screens/station_detail/station_detail_screen.dart';
 import 'package:velobodia/ui/screens/station_detail/view_model/station_detail_view_model.dart';
 import 'package:velobodia/ui/screens/station_detail/widgets/station_detail_tile.dart';
 import 'package:velobodia/ui/states/subscription_state.dart';
@@ -213,108 +212,117 @@ class StationDetailContent extends StatelessWidget {
             ),
 
             if (viewModel.selectedSlot != null)
-              Container(
-                margin: const EdgeInsets.symmetric(horizontal: 16),
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 16,
-                  vertical: 12,
-                ),
-                decoration: BoxDecoration(
-                  color: AppColors.greyLight.withValues(alpha: 0.5),
-                  borderRadius: BorderRadius.circular(12),
-                ),
-                child: Row(
-                  children: <Widget>[
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        mainAxisSize: MainAxisSize.min,
-                        children: <Widget>[
-                          Text(
-                            'Selected',
-                            style: TextStyle(
-                              fontSize: 11,
-                              color: AppColors.textLight,
-                              fontWeight: FontWeight.w500,
-                            ),
+              Builder(
+                builder: (context) {
+                  final hasSubscription =
+                      context.watch<SubscriptionState>().hasActive;
+                  final slotHasBike = !viewModel.selectedSlot!.isAvailable;
+
+                  return Container(
+                    margin: const EdgeInsets.symmetric(horizontal: 16),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 16,
+                      vertical: 12,
+                    ),
+                    decoration: BoxDecoration(
+                      color: AppColors.greyLight.withValues(alpha: 0.5),
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                    child: Row(
+                      children: <Widget>[
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            mainAxisSize: MainAxisSize.min,
+                            children: <Widget>[
+                              Text(
+                                'Selected',
+                                style: TextStyle(
+                                  fontSize: 11,
+                                  color: AppColors.textLight,
+                                  fontWeight: FontWeight.w500,
+                                ),
+                              ),
+                              const SizedBox(height: 4),
+                              Text(
+                                'Bike - Slot ${viewModel.selectedSlot!.slotNumber}',
+                                style: TextStyle(
+                                  fontSize: 14,
+                                  fontWeight: FontWeight.w700,
+                                  color: AppColors.text,
+                                ),
+                              ),
+                              const SizedBox(height: 2),
+                              Text(
+                                viewModel.selectedSlot!.isAvailable
+                                    ? 'Empty'
+                                    : 'Available',
+                                style: TextStyle(
+                                  fontSize: 12,
+                                  color: viewModel.selectedSlot!.isAvailable
+                                      ? AppColors.textLight
+                                      : AppColors.primary,
+                                  fontWeight: FontWeight.w500,
+                                ),
+                              ),
+                            ],
                           ),
-                          const SizedBox(height: 4),
-                          Text(
-                            'Bike - Slot ${viewModel.selectedSlot!.slotNumber}',
-                            style: TextStyle(
-                              fontSize: 14,
-                              fontWeight: FontWeight.w700,
-                              color: AppColors.text,
-                            ),
-                          ),
-                          const SizedBox(height: 2),
-                          Text(
-                            viewModel.selectedSlot!.isAvailable
-                                ? 'Empty'
-                                : 'Available',
-                            style: TextStyle(
-                              fontSize: 12,
-                              color: viewModel.selectedSlot!.isAvailable
+                        ),
+                        SizedBox(
+                          height: 44,
+                          width: 110,
+                          child: ElevatedButton(
+                            onPressed: slotHasBike
+                                ? () {
+                                    if (!hasSubscription) {
+                                      Navigator.of(
+                                        context,
+                                        rootNavigator: true,
+                                      ).pushNamedAndRemoveUntil(
+                                        '/subscription',
+                                        (route) => false,
+                                      );
+                                    } else if (viewModel.station != null) {
+                                      Navigator.of(context).push(
+                                        MaterialPageRoute<void>(
+                                          builder: (context) => BookingScreen(
+                                            stationId: viewModel.station!.id,
+                                            slotId:
+                                                viewModel.selectedSlot!.id,
+                                          ),
+                                        ),
+                                      );
+                                    }
+                                  }
+                                : null,
+                            style: ElevatedButton.styleFrom(
+                              backgroundColor: slotHasBike && !hasSubscription
                                   ? AppColors.textLight
                                   : AppColors.primary,
-                              fontWeight: FontWeight.w500,
+                              foregroundColor: Colors.white,
+                              disabledBackgroundColor:
+                                  AppColors.primary.withValues(alpha: 0.4),
+                              disabledForegroundColor: Colors.white,
+                              elevation: 0,
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(10),
+                              ),
+                            ),
+                            child: Text(
+                              slotHasBike && !hasSubscription
+                                  ? 'Get Pass'
+                                  : 'Ride',
+                              style: const TextStyle(
+                                fontSize: 14,
+                                fontWeight: FontWeight.w700,
+                              ),
                             ),
                           ),
-                        ],
-                      ),
-                    ),
-                    SizedBox(
-                      height: 44,
-                      width: 100,
-                      child: ElevatedButton(
-                        onPressed: !viewModel.selectedSlot!.isAvailable
-                            ? () {
-                                final activeSubscription = context
-                                    .read<SubscriptionState>()
-                                    .active;
-                                if (activeSubscription == null) {
-                                  Navigator.of(context, rootNavigator: true)
-                                      .pushNamedAndRemoveUntil(
-                                    '/subscription',
-                                    (route) => false,
-                                  );
-                                } else if (viewModel.station != null &&
-                                    viewModel.selectedSlot != null) {
-                                  Navigator.of(context).push(
-                                    MaterialPageRoute<void>(
-                                      builder: (context) => BookingScreen(
-                                        stationId: viewModel.station!.id,
-                                        slotId: viewModel.selectedSlot!.id,
-                                        subscriptionId: activeSubscription.id,
-                                      ),
-                                    ),
-                                  );
-                                }
-                              }
-                            : null,
-                        style: ElevatedButton.styleFrom(
-                          backgroundColor: AppColors.primary,
-                          foregroundColor: Colors.white,
-                          disabledBackgroundColor: AppColors.primary.withValues(
-                            alpha: 0.6,
-                          ),
-                          disabledForegroundColor: Colors.white,
-                          elevation: 0,
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(10),
-                          ),
                         ),
-                        child: const Text(
-                          'Ride',
-                          style: TextStyle(
-                            fontSize: 14,
-                            fontWeight: FontWeight.w700,
-                          ),
-                        ),
-                      ),
+                      ],
                     ),
-                  ],
-                ),
+                  );
+                },
               ),
             const SizedBox(height: 16),
           ],

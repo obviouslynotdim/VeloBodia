@@ -19,7 +19,9 @@ List<SingleChildWidget> get devProviders {
     ),
     ChangeNotifierProvider<AppSettingsState>(create: (_) => AppSettingsState()),
     ChangeNotifierProvider<SubscriptionState>(
-      create: (_) => SubscriptionState(),
+      create: (context) => SubscriptionState(
+        repository: context.read<SubscriptionRepository>(),
+      ),
     ),
   ];
 }

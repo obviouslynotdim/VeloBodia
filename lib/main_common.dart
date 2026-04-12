@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:provider/single_child_widget.dart';
+import 'package:velobodia/data/repositories/subscription/subscription_repository.dart';
 import 'package:velobodia/ui/screens/ride/ride_screen.dart';
 import 'package:velobodia/ui/screens/subscription/subscription_screen.dart';
 import 'package:velobodia/ui/states/settings_state.dart';
+import 'package:velobodia/ui/states/subscription_state.dart';
 import 'package:velobodia/ui/theme/theme.dart';
 
 void mainCommon(List<SingleChildWidget> providers) {
@@ -50,6 +52,20 @@ class _MyAppState extends State<MyApp> {
   void initState() {
     super.initState();
     _currentIndex = widget.initialTab;
+    _loadPersistedSubscription();
+  }
+
+  Future<void> _loadPersistedSubscription() async {
+    try {
+      final SubscriptionRepository subscriptionRepository =
+          context.read<SubscriptionRepository>();
+      final SubscriptionState subscriptionState =
+          context.read<SubscriptionState>();
+      final subscriptions = await subscriptionRepository.fetchSubscriptions();
+      await subscriptionState.loadActive(subscriptions);
+    } catch (_) {
+      // Don't block app launch if hydration fails.
+    }
   }
 
   @override
