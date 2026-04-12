@@ -2,44 +2,56 @@ import 'package:flutter/material.dart';
 import 'package:velobodia/model/bike_slot/bike_slot.dart';
 import 'package:velobodia/ui/theme/theme.dart';
 
-class BikeSlotListTile extends StatelessWidget {
-  const BikeSlotListTile({
+class BikeSlotGridTile extends StatelessWidget {
+  const BikeSlotGridTile({
     super.key,
     required this.slot,
-    required this.onTap,
+    required this.isSelected,
+    this.onTap,
   });
 
   final BikeSlot slot;
-  final VoidCallback onTap;
+  final bool isSelected;
+  final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context) {
-    return InkWell(
-      onTap: onTap,
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
-        child: Row(
-          children: <Widget>[
-            Icon(Icons.pedal_bike, color: AppColors.primary, size: 32),
-            const SizedBox(width: 14),
-            Expanded(
-              child: Text(
-                'SLOT ${slot.slotNumber}',
-                style: TextStyle(
-                  fontSize: 15,
-                  fontWeight: FontWeight.w700,
-                  color: AppColors.text,
+    // isAvailable = true → empty slot (no bike)
+    // isAvailable = false → slot has a bike (available to ride)
+    final bool hasBike = !slot.isAvailable;
+
+    return GestureDetector(
+      onTap: hasBike ? onTap : null,
+      child: AnimatedContainer(
+        duration: const Duration(milliseconds: 150),
+        decoration: BoxDecoration(
+          color: hasBike
+              ? AppColors.primary.withValues(alpha: 0.12)
+              : AppColors.greyLight.withValues(alpha: 0.6),
+          borderRadius: BorderRadius.circular(12),
+          border: isSelected
+              ? Border.all(color: AppColors.primary, width: 2)
+              : Border.all(
+                  color: hasBike
+                      ? AppColors.primary.withValues(alpha: 0.25)
+                      : AppColors.greyLight,
+                  width: 1.5,
                 ),
-              ),
-            ),
-            Icon(Icons.check_circle_outline, color: Colors.green, size: 18),
-            const SizedBox(width: 6),
+        ),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: <Widget>[
+            if (hasBike)
+              Icon(Icons.pedal_bike, color: AppColors.primary, size: 28)
+            else
+              Icon(Icons.drag_handle, color: AppColors.textLight, size: 22),
+            const SizedBox(height: 4),
             Text(
-              'Available',
+              slot.slotNumber,
               style: TextStyle(
-                fontSize: 14,
+                fontSize: 11,
                 fontWeight: FontWeight.w600,
-                color: Colors.green,
+                color: hasBike ? AppColors.text : AppColors.textLight,
               ),
             ),
           ],
@@ -49,29 +61,38 @@ class BikeSlotListTile extends StatelessWidget {
   }
 }
 
-class BikeSlotList extends StatelessWidget {
-  const BikeSlotList({
+class BikeSlotGrid extends StatelessWidget {
+  const BikeSlotGrid({
     super.key,
     required this.slots,
+    required this.selectedSlotId,
     required this.onSlotTap,
   });
 
   final List<BikeSlot> slots;
+  final String? selectedSlotId;
   final Function(String) onSlotTap;
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      children: <Widget>[
-        for (int i = 0; i < slots.length; i++) ...<Widget>[
-          BikeSlotListTile(
-            slot: slots[i],
-            onTap: () => onSlotTap(slots[i].id),
-          ),
-          if (i < slots.length - 1)
-            Divider(height: 1, thickness: 1, color: AppColors.greyLight),
-        ],
-      ],
+    return GridView.builder(
+      shrinkWrap: true,
+      physics: const NeverScrollableScrollPhysics(),
+      gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+        crossAxisCount: 4,
+        crossAxisSpacing: 8,
+        mainAxisSpacing: 8,
+        childAspectRatio: 1.0,
+      ),
+      itemCount: slots.length,
+      itemBuilder: (context, index) {
+        final slot = slots[index];
+        return BikeSlotGridTile(
+          slot: slot,
+          isSelected: slot.id == selectedSlotId,
+          onTap: () => onSlotTap(slot.id),
+        );
+      },
     );
   }
 }

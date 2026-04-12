@@ -63,7 +63,7 @@ class StationDetailContent extends StatelessWidget {
           children: <Widget>[
             // Back button
             Padding(
-              padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
+              padding: const EdgeInsets.fromLTRB(24, 16, 24, 0),
               child: GestureDetector(
                 onTap: () => Navigator.of(context, rootNavigator: true).pop(),
                 child: Icon(Icons.arrow_back, color: AppColors.text),
@@ -72,7 +72,7 @@ class StationDetailContent extends StatelessWidget {
 
             Expanded(
               child: SingleChildScrollView(
-                padding: const EdgeInsets.fromLTRB(16, 16, 16, 16),
+                padding: const EdgeInsets.fromLTRB(24, 20, 24, 24),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: <Widget>[
@@ -99,31 +99,74 @@ class StationDetailContent extends StatelessWidget {
                     ),
                     const SizedBox(height: 16),
 
-                    // Stat pills
+                    // Stat cards
                     Row(
                       children: <Widget>[
-                        _buildAvailablePill(viewModel.availableBikes),
-                        const SizedBox(width: 8),
-                        _buildTotalPill(viewModel.totalSlots),
+                        Expanded(
+                          child: _buildAvailableCard(viewModel.availableBikes),
+                        ),
+                        const SizedBox(width: 10),
+                        Expanded(
+                          child: _buildTotalCard(viewModel.totalSlots),
+                        ),
                       ],
                     ),
-                    const SizedBox(height: 28),
+                    const SizedBox(height: 24),
 
-                    // Section label
-                    Text(
-                      'BIKE SLOTS',
-                      style: TextStyle(
-                        fontSize: 13,
-                        fontWeight: FontWeight.w700,
-                        color: AppColors.text,
-                        letterSpacing: 0.8,
-                      ),
+                    // Bike slots header + legend
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: <Widget>[
+                        Text(
+                          'BIKE SLOTS',
+                          style: TextStyle(
+                            fontSize: 13,
+                            fontWeight: FontWeight.w700,
+                            color: AppColors.text,
+                            letterSpacing: 0.8,
+                          ),
+                        ),
+                        Row(
+                          children: <Widget>[
+                            Icon(
+                              Icons.circle,
+                              color: AppColors.primary,
+                              size: 8,
+                            ),
+                            const SizedBox(width: 4),
+                            Text(
+                              'Available',
+                              style: TextStyle(
+                                fontSize: 11,
+                                color: AppColors.textLight,
+                                fontWeight: FontWeight.w500,
+                              ),
+                            ),
+                            const SizedBox(width: 10),
+                            Icon(
+                              Icons.circle,
+                              color: AppColors.greyLight,
+                              size: 8,
+                            ),
+                            const SizedBox(width: 4),
+                            Text(
+                              'Empty',
+                              style: TextStyle(
+                                fontSize: 11,
+                                color: AppColors.textLight,
+                                fontWeight: FontWeight.w500,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ],
                     ),
-                    const SizedBox(height: 8),
+                    const SizedBox(height: 12),
 
-                    // Slot list
-                    BikeSlotList(
+                    // Slot grid
+                    BikeSlotGrid(
                       slots: viewModel.slots,
+                      selectedSlotId: viewModel.selectedSlotId,
                       onSlotTap: (slotId) => viewModel.selectSlot(slotId),
                     ),
                     const SizedBox(height: 16),
@@ -145,7 +188,7 @@ class StationDetailContent extends StatelessWidget {
                   final slotHasBike = !viewModel.selectedSlot!.isAvailable;
 
                   return Container(
-                    margin: const EdgeInsets.symmetric(horizontal: 16),
+                    margin: const EdgeInsets.symmetric(horizontal: 24),
                     padding: const EdgeInsets.symmetric(
                       horizontal: 16,
                       vertical: 12,
@@ -153,6 +196,10 @@ class StationDetailContent extends StatelessWidget {
                     decoration: BoxDecoration(
                       color: AppColors.greyLight.withValues(alpha: 0.5),
                       borderRadius: BorderRadius.circular(12),
+                      border: Border.all(
+                        color: AppColors.greyLight,
+                        width: 1.5,
+                      ),
                     ),
                     child: Row(
                       children: <Widget>[
@@ -267,50 +314,89 @@ class StationDetailContent extends StatelessWidget {
     }
   }
 
-  Widget _buildAvailablePill(int count) {
+  Widget _buildAvailableCard(int count) {
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+      padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
-        color: Colors.green.withValues(alpha: 0.12),
-        borderRadius: BorderRadius.circular(20),
+        color: AppColors.primary.withValues(alpha: 0.10),
+        borderRadius: BorderRadius.circular(14),
+        border: Border.all(
+          color: AppColors.primary.withValues(alpha: 0.35),
+          width: 1.5,
+        ),
       ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
+      child: Stack(
         children: <Widget>[
-          Icon(Icons.circle, color: Colors.green, size: 8),
-          const SizedBox(width: 6),
-          Text(
-            '$count available',
-            style: const TextStyle(
-              fontSize: 13,
-              fontWeight: FontWeight.w600,
-              color: Colors.green,
-            ),
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: <Widget>[
+              Text(
+                '$count',
+                style: TextStyle(
+                  fontSize: 42,
+                  fontWeight: FontWeight.w800,
+                  color: AppColors.text,
+                  height: 1.0,
+                ),
+              ),
+              const SizedBox(height: 4),
+              Text(
+                'Available bikes',
+                style: TextStyle(
+                  fontSize: 12,
+                  color: AppColors.textLight,
+                  fontWeight: FontWeight.w500,
+                ),
+              ),
+            ],
+          ),
+          Positioned(
+            top: 0,
+            right: 0,
+            child: Icon(Icons.circle, color: AppColors.primary, size: 10),
           ),
         ],
       ),
     );
   }
 
-  Widget _buildTotalPill(int count) {
+  Widget _buildTotalCard(int count) {
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+      padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(20),
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(14),
         border: Border.all(color: AppColors.greyLight, width: 1.5),
       ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
+      child: Stack(
         children: <Widget>[
-          Icon(Icons.circle_outlined, color: AppColors.textLight, size: 8),
-          const SizedBox(width: 6),
-          Text(
-            '$count Total Slots',
-            style: TextStyle(
-              fontSize: 13,
-              fontWeight: FontWeight.w600,
-              color: AppColors.textLight,
-            ),
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: <Widget>[
+              Text(
+                '$count',
+                style: TextStyle(
+                  fontSize: 42,
+                  fontWeight: FontWeight.w800,
+                  color: AppColors.text,
+                  height: 1.0,
+                ),
+              ),
+              const SizedBox(height: 4),
+              Text(
+                'Total bike slots',
+                style: TextStyle(
+                  fontSize: 12,
+                  color: AppColors.textLight,
+                  fontWeight: FontWeight.w500,
+                ),
+              ),
+            ],
+          ),
+          Positioned(
+            top: 0,
+            right: 0,
+            child: Icon(Icons.circle, color: AppColors.greyLight, size: 10),
           ),
         ],
       ),

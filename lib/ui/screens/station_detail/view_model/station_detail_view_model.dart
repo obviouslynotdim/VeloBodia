@@ -91,18 +91,27 @@ class StationDetailViewModel extends ChangeNotifier {
 
   Future<void> selectSlot(String slotId) async {
     if (selectedSlotId == slotId) return;
+
+    // Only allow selecting slots that have a bike
+    BikeSlot? targetSlot;
+    for (final slot in station?.slots ?? <BikeSlot>[]) {
+      if (slot.id == slotId) {
+        targetSlot = slot;
+        break;
+      }
+    }
+    if (targetSlot == null || targetSlot.isAvailable) return;
+
     selectedSlotId = slotId;
 
     // Pre-load bike details if not already loaded
-    final slot = selectedSlot;
-    if (slot != null &&
-        slot.bikeId != null &&
-        !bikeDetailsCache.containsKey(slot.id)) {
+    if (targetSlot.bikeId != null &&
+        !bikeDetailsCache.containsKey(targetSlot.id)) {
       try {
-        final bike = await bikeRepository.fetchBikeById(slot.bikeId!);
-        bikeDetailsCache[slot.id] = bike;
+        final bike = await bikeRepository.fetchBikeById(targetSlot.bikeId!);
+        bikeDetailsCache[targetSlot.id] = bike;
       } catch (e) {
-        bikeDetailsCache[slot.id] = null;
+        bikeDetailsCache[targetSlot.id] = null;
       }
     }
 
